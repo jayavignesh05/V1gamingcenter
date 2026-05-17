@@ -316,7 +316,7 @@ export default function Home() {
               return (
                 <div
                   key={idx}
-                  className="group border border-white/10 bg-gradient-to-b from-[#111111] to-[#060606] rounded-2xl overflow-hidden transition-all duration-500 ease-out hover:border-[#DC2626]/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.2)] transform-gpu will-change-transform"
+                  className="group border border-white/10 bg-gradient-to-b from-[#111111] to-[#060606] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#DC2626]/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.15)]"
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
@@ -325,31 +325,24 @@ export default function Home() {
                     <span className="font-heading font-black text-sm sm:text-base tracking-wider uppercase leading-snug">
                       {faq.q}
                     </span>
-                    <motion.div
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ duration: 0.4, ease: easeCustom }}
-                      className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-[#DC2626] font-heading font-black text-lg group-hover:border-[#DC2626]/30 flex-shrink-0"
-                    >
-                      +
-                    </motion.div>
+                    <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-[#DC2626] font-heading font-black text-lg group-hover:border-[#DC2626]/30 flex-shrink-0">
+                      <span className={`inline-block transition-transform duration-300 ease-out ${isOpen ? "rotate-45" : "rotate-0"}`}>
+                        +
+                      </span>
+                    </span>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: easeCustom }}
-                        className="overflow-hidden border-t border-white/5"
-                      >
-                        <div className="p-6 text-gray-400 text-xs sm:text-sm leading-relaxed font-mono font-medium bg-[#080808]/50">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="border-t border-white/5 p-6 text-gray-400 text-xs sm:text-sm leading-relaxed font-mono font-medium bg-[#080808]/50">
+                        {faq.a}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               );
             })}
