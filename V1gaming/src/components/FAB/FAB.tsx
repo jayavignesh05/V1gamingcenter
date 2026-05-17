@@ -2,7 +2,7 @@ import { FaWhatsapp } from "react-icons/fa";
 
 export default function FAB() {
   return (
-    <a 
+    <a
       href="https://wa.me/919092095300?text=Hi%20V1%20Gaming%20Cafe%2C%20I%20have%20an%20inquiry%20regarding%20booking%2Fservices."
       target="_blank"
       rel="noopener noreferrer"

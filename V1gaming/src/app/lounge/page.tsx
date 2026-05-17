@@ -2,23 +2,23 @@ import type { Metadata } from "next";
 import LoungeClient from "./LoungeClient";
 
 export const metadata: Metadata = {
-  title: "VIP Lounge — Private Gaming & Celebration Rooms",
+  title: "VIP Lounge & Private Gaming Rooms in Redhills, Chennai",
   description:
-    "Book V1 Gaming Center's exclusive VIP Lounge at 98, Red Hills Road, Kalpalayam, Chennai-600099. Private PS5 gaming, 85-inch 4K HDR displays, plush recliners, Celebrations Lounge (₹3,000/hr) for up to 12 guests.",
+    "Book V1 Gaming Center's private VIP lounge on Red Hills Road, Chennai. High-end PS5 zones, 85-inch 4K HDR displays, cozy recliners, and private party spaces in Redhills.",
   keywords: [
-    "VIP gaming lounge Chennai",
-    "private gaming room Chennai",
-    "celebration gaming lounge Chennai",
-    "Celebrations Lounge Chennai",
-    "private PS5 room Chennai",
-    "gaming birthday party Chennai",
+    "VIP gaming lounge Redhills",
+    "private gaming room Redhills",
+    "celebration gaming lounge Redhills",
+    "Celebrations Lounge Chennai Redhills",
+    "private PS5 room Redhills",
+    "gaming birthday party Redhills",
     "group gaming room Kalpalayam Chennai",
   ],
   alternates: { canonical: "/lounge" },
   openGraph: {
-    title: "VIP Lounge | V1 Gaming Center Chennai",
+    title: "VIP Lounge & Private Rooms in Redhills | V1 Gaming Center",
     description:
-      "Private gaming experience with 85-inch 4K displays, recliners & surround sound. Perfect for celebrations & corporate events.",
+      "Private gaming experience with 85-inch 4K displays, recliners & surround sound. Perfect for celebrations & corporate events in Redhills, Chennai.",
     url: "https://www.v1gamingcafe.com/lounge",
   },
 };

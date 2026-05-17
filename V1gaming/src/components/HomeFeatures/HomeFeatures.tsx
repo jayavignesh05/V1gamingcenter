@@ -29,7 +29,7 @@ const features = [
     title: "Our Services",
     description: "Explore all the premium services and repairs we offer.",
     icon: <Gamepad2 className="w-8 h-8 text-[#00FFFF]" />,
-    href: "/services",
+    href: "/sales-service",
     color: "from-[#00FFFF]/10 to-black",
     borderColor: "border-[#00FFFF]/30",
     hoverColor: "group-hover:text-[#00FFFF]",

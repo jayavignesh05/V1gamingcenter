@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, type Transition } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence, type Transition } from "framer-motion";
 import Link from "next/link";
 import { Car, Gamepad2, Crown, ArrowRight, Wifi, Monitor, Users, Star, Clock, CalendarCheck, CheckCircle } from "lucide-react";
 
@@ -19,7 +20,27 @@ const fadeIn = (delay = 0) => ({
 });
 
 export default function Home() {
-  
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      q: "What is the best premium gaming center and esports cafe in Redhills, Chennai?",
+      a: "V1 Gaming Center is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, and private VIP celebration lounges.",
+    },
+    {
+      q: "How can I book a gaming slot online at V1 Gaming Center Chennai?",
+      a: "You can instantly reserve a station at V1 Gaming Center by visiting our online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
+    },
+    {
+      q: "Does V1 Gaming Center offer PlayStation controller and console repair in Chennai?",
+      a: "Yes, V1 Gaming Center operates a professional console sales and repair shop in Chennai. We provide rapid diagnostic services, deep system cleaning, thermal paste replacements, and expert joystick analog stick drift repair for PS5 DualSense and PS4 DualShock controllers.",
+    },
+    {
+      q: "Can I book a private VIP lounge for birthday parties or sports screenings at V1 Gaming Center?",
+      a: "Yes! V1 Gaming Center offers an exclusive private VIP Lounge and Celebrations space equipped with an 85-inch 4K HDR display, surround sound, and premium recliners. It is ideal for hosting private gaming tournaments, birthday celebrations, and live OTT match screenings.",
+    },
+  ];
+
   const services = [
     { title: "Simulation Zone", icon: <Car className="w-8 h-8 text-[#00D4FF]" />, image: "/images/simulation.jpg", href: "/zones?zone=Simulation", desc: "Full-motion racing & flight sims", border: "hover:border-[#00D4FF] hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]" },
     { title: "PS5 Zone", icon: <Gamepad2 className="w-8 h-8 text-[#DC2626]" />, image: "/images/ps5.jpg", href: "/zones?zone=PS5", desc: "4K OLED screens, DualSense haptics", border: "hover:border-[#DC2626] hover:shadow-[0_0_20px_rgba(220,38,38,0.3)]" },
@@ -66,14 +87,6 @@ export default function Home() {
           <motion.p {...fadeUp(0.45)} className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-medium tracking-wide">
             The Ultimate Premium Esports Lounge in Chennai.
           </motion.p>
-
-          {/* ── HERO ── */}
-          {/* ... (previous hero content) */}
-
-          <motion.p {...fadeUp(0.45)} className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-medium tracking-wide">
-            The Ultimate Premium Esports Lounge in Chennai.
-          </motion.p>
-
           <motion.div {...fadeUp(0.6)}>
             {/* Removed overflow-hidden from Link wrapper */}
             <Link href="/booking" className="group relative inline-flex items-center justify-center px-10 py-5 font-heading font-bold text-white bg-[#DC2626] rounded-full transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(220,38,38,0.5)] hover:shadow-[0_0_50px_rgba(220,38,38,0.8)] uppercase tracking-widest text-lg">
@@ -278,6 +291,69 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/60 to-transparent" />
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── Conversational FAQ (SEO, GEO & AEO Booster) ── */}
+      <section className="relative z-10 py-24 bg-[#050505] border-t border-white/5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-gray-300 text-xs font-bold uppercase tracking-widest backdrop-blur-md">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] animate-pulse" />
+              Got Questions?
+            </div>
+            <h2 className="text-4xl md:text-6xl font-heading font-black text-white uppercase tracking-tight leading-none mb-3">
+              FREQUENTLY ASKED <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] to-[#FF006E]">QUESTIONS</span>
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto font-medium text-sm sm:text-base">
+              Everything you need to know about Chennai's premium gaming hub in Redhills.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={idx}
+                  className="group border border-white/10 bg-gradient-to-b from-[#111111] to-[#060606] rounded-2xl overflow-hidden transition-all duration-500 ease-out hover:border-[#DC2626]/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.2)] transform-gpu will-change-transform"
+                >
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full p-6 text-left flex items-center justify-between gap-6 text-white group-hover:text-[#DC2626] transition-colors duration-300"
+                  >
+                    <span className="font-heading font-black text-sm sm:text-base tracking-wider uppercase leading-snug">
+                      {faq.q}
+                    </span>
+                    <motion.div
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-[#DC2626] font-heading font-black text-lg group-hover:border-[#DC2626]/30 flex-shrink-0"
+                    >
+                      +
+                    </motion.div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="content"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.15, ease: "easeOut" }}
+                        className="overflow-hidden border-t border-white/5"
+                      >
+                        <div className="p-6 text-gray-400 text-xs sm:text-sm leading-relaxed font-mono font-medium bg-[#080808]/50">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

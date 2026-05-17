@@ -2,27 +2,25 @@ import type { Metadata } from "next";
 import GamingZonesClient from "./GamingZonesClient";
 
 export const metadata: Metadata = {
-  title: "Gaming Zones — PS5, PS4, VR, Simulation & Lounges",
+  title: "Gaming Zones in Redhills — PS5, VR, & Racing Simulations",
   description:
-    "Explore V1 Gaming Center's premium zones: PS5 & PS4 Zones, VR, Simulation, Celebrations Lounge (ideal for birthday parties & gaming events), and OTT Lounge (perfect for live sports match viewing & private movie screenings) in Kalpalayam, Chennai.",
+    "Explore V1 Gaming Center's premium arenas in Redhills, Chennai: high-performance PS5 zones, VR headsets, full-motion simulation racing, celebrations suites, and live OTT lounges.",
   keywords: [
-    "PS5 gaming zone Chennai",
-    "PS4 gaming zone Chennai",
-    "VR gaming zone Chennai",
-    "simulation gaming Chennai",
+    "gaming zone Redhills",
+    "PS5 gaming arena Redhills",
+    "VR gaming zone Redhills",
+    "simulation racing Redhills",
     "gaming zones Kalpalayam Chennai",
-    "esports zones Chennai",
-    "gaming station prices Chennai",
-    "celebrations lounge Chennai birthday party",
-    "OTT lounge Chennai live cricket",
-    "private movie screening hall Chennai",
-    "gaming birthday party Kalpalayam"
+    "esports arena Redhills",
+    "celebrations lounge Redhills birthday party",
+    "OTT lounge Chennai live sports",
+    "private theater screening Redhills"
   ],
   alternates: { canonical: "/zones" },
   openGraph: {
-    title: "Gaming Zones | V1 Gaming Center Chennai",
+    title: "Gaming Zones in Redhills | V1 Gaming Center",
     description:
-      "PS5, PS4, VR & Simulation gaming zones — book your arena at V1 Gaming Center, Kalpalayam, Chennai-600099.",
+      "High-end PS5, VR & Simulation racing arenas. Experience the best gaming parlor near Redhills, Chennai.",
     url: "https://www.v1gamingcafe.com/zones",
   },
 };

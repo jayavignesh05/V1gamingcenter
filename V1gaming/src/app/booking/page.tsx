@@ -3,27 +3,25 @@ import { Suspense } from "react";
 import Reservation from "@/components/Reservation/Reservation";
 
 export const metadata: Metadata = {
-  title: "Book Your Gaming Station — Reserve Now",
+  title: "Book Your Gaming Station in Redhills — V1 Gaming Center",
   description:
-    "Reserve your premium station at V1 Gaming Center, Chennai. Book PS5 & PS4 Zones, VR, Simulation, Celebrations Lounge (birthday parties, gaming tournaments) or OTT Lounge (watch live sports, cricket matches, private movie screenings). Choose your date & time slot for instant online booking.",
+    "Reserve your premium gaming slots at V1 Gaming Center, Redhills, Chennai. Instantly book PS5 zones, virtual reality, simulation racing rigs, and VIP celebration suites.",
   keywords: [
-    "book gaming station Chennai",
-    "gaming reservation Chennai",
-    "PS5 booking Kalpalayam Chennai",
-    "VR gaming booking Chennai",
-    "online gaming center booking Chennai",
-    "reserve gaming lounge Chennai",
-    "birthday party lounge Chennai booking",
-    "OTT lounge booking Chennai",
-    "watch live cricket match lounge Chennai",
-    "private movie screening Chennai cafe",
+    "book gaming station Redhills",
+    "gaming cafe Redhills booking",
+    "PS5 slot booking Redhills",
+    "VR gaming booking Redhills",
+    "online gaming booking Chennai Redhills",
+    "reserve gaming lounge Redhills",
+    "birthday party lounge Redhills booking",
+    "private movie screening Redhills cafe",
     "celebrations lounge booking V1"
   ],
   alternates: { canonical: "/booking" },
   openGraph: {
-    title: "Book Your Station | V1 Gaming Center Chennai",
+    title: "Book Your Gaming Station in Redhills | V1 Gaming Center",
     description:
-      "Online booking for PS5, PS4, VR, Simulation & VIP Lounge gaming sessions at V1 Gaming Center, Kalpalayam, Chennai-600099.",
+      "Online booking for PS5, VR, Simulation & VIP Lounge gaming sessions at V1 Gaming Center, Kalpalayam, Redhills, Chennai.",
     url: "https://www.v1gamingcafe.com/booking",
   },
 };

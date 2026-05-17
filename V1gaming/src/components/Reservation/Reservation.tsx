@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { Gamepad2, Loader2, Zap, CheckCircle2, AlertCircle, Users, Calendar } from "lucide-react";
-import { motion } from "framer-motion";
+import { Gamepad2, Loader2, Zap, CheckCircle2, AlertCircle, Users, Calendar, Check } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { decryptClient, encryptClient } from "@/lib/crypto";
 
 interface Slot {
@@ -19,13 +19,13 @@ const DEFAULT_SLOTS = [
 
 /** Stations per zone — names shown to user */
 const ZONE_STATIONS: Record<string, string[]> = {
-  PS5:                 ["Station 1", "Station 2", "Station 3"],
-  PS4:                 ["Station 1", "Station 2", "Station 3", "Station 4"],
-  Simulation:          ["Station 1", "Station 2"],
-  VR:                  ["Station 1", "Station 2", "Station 3"],
-  "Pvt Lounge":        ["Station 1"],
+  PS5: ["Station 1", "Station 2", "Station 3"],
+  PS4: ["Station 1", "Station 2", "Station 3", "Station 4"],
+  Simulation: ["Station 1", "Station 2"],
+  VR: ["Station 1", "Station 2", "Station 3"],
+  "Pvt Lounge": ["Station 1"],
   "Celebrations Lounge": ["Station 1"],
-  "OTT Lounge":        ["Station 1"],
+  "OTT Lounge": ["Station 1"],
 };
 
 // IST = UTC+5:30 — use this instead of toISOString() which returns UTC
@@ -36,20 +36,16 @@ const getISTDateString = (): string => {
   return istDate.toISOString().split("T")[0];
 };
 
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      'lottie-player': any;
-    }
-  }
-}
+
 
 export default function Reservation() {
   const [selectedDate, setSelectedDate] = useState<string>(getISTDateString());
   const [selectedSlots, setSelectedSlots] = useState<{ type: string; time: string }[]>([]);
   const [players, setPlayers] = useState(1);
-  const [toast, setToast] = useState<{message: string, type: 'success' | 'error'} | null>(null);
-  
+  const [toast, setToast] = useState<{ message: string, type: 'success' | 'error' } | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<"PS5" | "PS4" | "Simulation" | "VR" | "Pvt Lounge" | "Celebrations Lounge" | "OTT Lounge">("PS5");
 
@@ -60,11 +56,11 @@ export default function Reservation() {
       setActiveTab(zone as any);
     }
   }, [searchParams]);
-  
+
   // allBookings[zone][station] = Set of booked time strings
   const [allBookings, setAllBookings] = useState<Record<string, Record<string, Set<string>>>>({});
   const [selectedStation, setSelectedStation] = useState<string>("Station 1");
-  
+
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -220,6 +216,17 @@ export default function Reservation() {
     // "past" and "busy" slots — do nothing (button is disabled anyway)
   };
 
+  const handleContinue = () => {
+    if (selectedSlots.length === 0) return;
+    const nErr = validateName(customerName);
+    const pErr = validatePhone(phoneNumber);
+    setNameError(nErr);
+    setPhoneError(pErr);
+    if (nErr || pErr) return;
+
+    setIsModalOpen(true);
+  };
+
   const handleReservation = async () => {
     if (selectedSlots.length === 0) return;
     const nErr = validateName(customerName);
@@ -246,7 +253,7 @@ export default function Reservation() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ d: encryptedBody }),
       });
-      
+
       const envelope = await res.json();
       const data = await decryptClient<{ success?: boolean; error?: string; message?: string }>(envelope.d);
 
@@ -266,22 +273,75 @@ export default function Reservation() {
           message: `⚠️ Sorry! ${takenTimes.join(", ")} was just booked by someone else. Please pick another slot.`,
           type: "error",
         });
+        setIsModalOpen(false); // Close the confirmation modal so they can re-select
         return;
       }
 
       if (!res.ok) throw new Error(data.error || "Failed to make reservation");
-      
-      setToast({ message: "✅ Booking Confirmed! See you at V1 Gaming!", type: "success" });
-      setCustomerName("");
-      setPhoneNumber("");
-      setSelectedSlots([]);
-      setPlayers(1);
-      fetchReservations(selectedDate);
+
+      // Success state!
+      setIsSuccess(true);
+      setToast({ message: "✅ Booking Confirmed! Opening WhatsApp...", type: "success" });
+      fetchReservations(selectedDate); // Refresh slots immediately
+
+      // Automatically open WhatsApp with pre-filled booking details to owner's number
+      try {
+        const slotsText = selectedSlots.map(s => s.time.split(" – ")[0]).join(", ");
+        const totalPrice = getPrice(activeTab, players, selectedSlots.length);
+        const message = `🎮 *V1 GAMING CENTER - NEW RESERVATION* 🎮\n\n` +
+          `Hello V1 Gaming! I've just successfully booked a gaming session. Here are my details:\n\n` +
+          `👤 *Gamer Name:* ${customerName}\n` +
+          `📱 *Mobile Number:* ${phoneNumber}\n` +
+          `🕹️ *Gaming Zone:* ${activeTab} Zone\n` +
+          `🕹️ *Gaming Station:* ${activeTab} ${selectedStation}\n` +
+          `📅 *Session Date:* ${selectedDate}\n` +
+          `⏰ *Booked Slots:* ${slotsText}\n` +
+          `👥 *No. of Players:* ${players} ${players === 1 ? 'Gamer' : 'Gamers'}\n` +
+          `💰 *Total Amount:* ₹${totalPrice}\n\n` +
+          `Please verify and confirm my slot. Thank you! 🔥`;
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = `https://api.whatsapp.com/send?phone=919092095300&text=${encodedMessage}`;
+        window.open(whatsappUrl, "_blank");
+      } catch (e) {
+        console.error("Auto WhatsApp redirect failed:", e);
+      }
     } catch (err: unknown) {
       const error = err as Error;
       setToast({ message: error.message || "An error occurred", type: "error" });
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleCloseSuccessModal = () => {
+    setIsModalOpen(false);
+    setIsSuccess(false);
+    setCustomerName("");
+    setPhoneNumber("");
+    setSelectedSlots([]);
+    setPlayers(1);
+  };
+
+  const handleWhatsAppShare = () => {
+    try {
+      const slotsText = selectedSlots.map(s => s.time.split(" – ")[0]).join(", ");
+      const totalPrice = getPrice(activeTab, players, selectedSlots.length);
+      const message = `🎮 *V1 GAMING CENTER - NEW RESERVATION* 🎮\n\n` +
+        `Hello V1 Gaming! I've just successfully booked a gaming session. Here are my details:\n\n` +
+        `👤 *Gamer Name:* ${customerName}\n` +
+        `📱 *Mobile Number:* ${phoneNumber}\n` +
+        `🕹️ *Gaming Zone:* ${activeTab} Zone\n` +
+        `🕹️ *Gaming Station:* ${activeTab} ${selectedStation}\n` +
+        `📅 *Session Date:* ${selectedDate}\n` +
+        `⏰ *Booked Slots:* ${slotsText}\n` +
+        `👥 *No. of Players:* ${players} ${players === 1 ? 'Gamer' : 'Gamers'}\n` +
+        `💰 *Total Amount:* ₹${totalPrice}\n\n` +
+        `Please verify and confirm my slot. Thank you! 🔥`;
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=919092095300&text=${encodedMessage}`;
+      window.open(whatsappUrl, "_blank");
+    } catch (e) {
+      console.error("WhatsApp share failed:", e);
     }
   };
 
@@ -295,18 +355,17 @@ export default function Reservation() {
 
   return (
     <div className="flex flex-col lg:flex-row gap-6 w-full animate-in fade-in duration-700 relative">
-      
+
       {/* Toast Notification */}
       {toast && (
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }} 
-          animate={{ opacity: 1, y: 0 }} 
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className={`fixed top-24 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-3 px-6 py-4 rounded-xl shadow-2xl border backdrop-blur-md font-medium text-white ${
-            toast.type === 'success' 
-              ? 'bg-[#DC2626]/20 border-[#DC2626]/50 shadow-[0_0_30px_rgba(220,38,38,0.3)]' 
-              : 'bg-red-500/20 border-red-500/50 shadow-[0_0_30px_rgba(239,68,68,0.3)]'
-          }`}
+          className={`fixed top-24 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-3 px-6 py-4 rounded-xl shadow-2xl border backdrop-blur-md font-medium text-white ${toast.type === 'success'
+            ? 'bg-[#DC2626]/20 border-[#DC2626]/50 shadow-[0_0_30px_rgba(220,38,38,0.3)]'
+            : 'bg-red-500/20 border-red-500/50 shadow-[0_0_30px_rgba(239,68,68,0.3)]'
+            }`}
         >
           {toast.type === 'success' ? <CheckCircle2 className="text-[#DC2626] w-6 h-6" /> : <AlertCircle className="text-red-400 w-6 h-6" />}
           {toast.message}
@@ -337,14 +396,13 @@ export default function Reservation() {
         {/* Tabs - Sleek horizontal scroll on mobile, wrap grid on desktop */}
         <div className="flex flex-nowrap overflow-x-auto gap-2 mb-8 pb-3 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
           {["PS5", "PS4", "Simulation", "VR", "Pvt Lounge", "Celebrations Lounge", "OTT Lounge"].map((tab) => (
-            <button 
+            <button
               key={tab}
               onClick={() => setActiveTab(tab as any)}
-              className={`px-6 py-3 font-heading font-bold uppercase text-sm rounded-xl transition-all flex-shrink-0 snap-align-start ${
-                activeTab === tab 
-                  ? "bg-[#DC2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]" 
-                  : "bg-[#111111] border border-white/5 text-gray-400 hover:text-white hover:border-[#DC2626]/50"
-              }`}
+              className={`px-6 py-3 font-heading font-bold uppercase text-sm rounded-xl transition-all flex-shrink-0 snap-align-start ${activeTab === tab
+                ? "bg-[#DC2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]"
+                : "bg-[#111111] border border-white/5 text-gray-400 hover:text-white hover:border-[#DC2626]/50"
+                }`}
             >
               {tab} Zone
             </button>
@@ -364,13 +422,12 @@ export default function Reservation() {
                 <button
                   key={station}
                   onClick={() => { setSelectedStation(station); setSelectedSlots([]); }}
-                  className={`px-4 py-2 text-xs font-black uppercase tracking-wider rounded-xl border transition-all duration-200 ${
-                    isActiveStation
-                      ? "bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,0.3)]"
-                      : allSlotsBooked
-                        ? "bg-[#0a0a0a] border-red-900/30 text-gray-600 opacity-40 cursor-not-allowed"
-                        : "bg-[#111111] border-white/10 text-gray-400 hover:border-[#00D4FF]/50 hover:text-[#00D4FF] cursor-pointer"
-                  }`}
+                  className={`px-4 py-2 text-xs font-black uppercase tracking-wider rounded-xl border transition-all duration-200 ${isActiveStation
+                    ? "bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,0.3)]"
+                    : allSlotsBooked
+                      ? "bg-[#0a0a0a] border-red-900/30 text-gray-600 opacity-40 cursor-not-allowed"
+                      : "bg-[#111111] border-white/10 text-gray-400 hover:border-[#00D4FF]/50 hover:text-[#00D4FF] cursor-pointer"
+                    }`}
                 >
                   {activeTab} {station}
                   {allSlotsBooked && <span className="ml-1 text-[8px]">FULL</span>}
@@ -414,76 +471,72 @@ export default function Reservation() {
             </p>
           </div>
         ) : (
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4">
-          {currentSlots.map((slot, index) => {
-            const isAvailable = slot.status === "available";
-            const isPast     = slot.status === "past";
-            const isBusy     = slot.status === "busy";
-            const isSelected = selectedSlots.some(s => s.time === slot.time && s.type === activeTab);
-            
-            return (
-              <button
-                key={`${activeTab}-${index}`}
-                disabled={!isAvailable}
-                onClick={() => handleSlotClick(activeTab, slot.time, slot.status)}
-                className={`relative py-4 px-3 rounded-2xl transition-all duration-200 border flex flex-col items-center justify-center gap-1.5 overflow-hidden group ${
-                  isSelected
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4">
+            {currentSlots.map((slot, index) => {
+              const isAvailable = slot.status === "available";
+              const isPast = slot.status === "past";
+              const isBusy = slot.status === "busy";
+              const isSelected = selectedSlots.some(s => s.time === slot.time && s.type === activeTab);
+
+              return (
+                <button
+                  key={`${activeTab}-${index}`}
+                  disabled={!isAvailable}
+                  onClick={() => handleSlotClick(activeTab, slot.time, slot.status)}
+                  className={`relative py-4 px-3 rounded-2xl transition-all duration-200 border flex flex-col items-center justify-center gap-1.5 overflow-hidden group ${isSelected
                     ? "bg-[#16a34a]/20 border-[#22c55e] shadow-[0_0_24px_rgba(34,197,94,0.45)] scale-[1.04]"
                     : isAvailable
                       ? "bg-[#0d0d0d] border-[#22c55e]/20 hover:border-[#22c55e]/70 hover:bg-[#0f1f0f] hover:shadow-[0_0_16px_rgba(34,197,94,0.2)] cursor-pointer"
                       : isPast
                         ? "bg-[#080808] border-white/5 cursor-not-allowed opacity-35"
                         : "bg-[#0d0808] border-red-900/20 cursor-not-allowed opacity-50"
-                }`}
-              >
-                {/* Selected glow ring */}
-                {isSelected && (
-                  <span className="absolute inset-0 rounded-2xl border border-[#22c55e]/40 animate-pulse pointer-events-none" />
-                )}
+                    }`}
+                >
+                  {/* Selected glow ring */}
+                  {isSelected && (
+                    <span className="absolute inset-0 rounded-2xl border border-[#22c55e]/40 animate-pulse pointer-events-none" />
+                  )}
 
-                {/* Start time */}
-                <span className={`text-sm font-black tracking-wide font-heading ${
-                  isSelected ? "text-[#22c55e]" :
-                  isAvailable ? "text-[#22c55e] group-hover:text-[#4ade80]" :
-                  "text-gray-600 line-through"
-                }`}>
-                  {slot.time.split(" – ")[0]}
-                </span>
-
-                {/* Arrow divider */}
-                <span className={`text-[10px] font-bold ${
-                  isAvailable ? "text-[#22c55e]/50" : "text-gray-700"
-                }`}>↓</span>
-
-                {/* End time */}
-                <span className={`text-[11px] font-semibold ${
-                  isSelected ? "text-[#22c55e]/80" :
-                  isAvailable ? "text-[#22c55e]/60 group-hover:text-[#22c55e]/80" :
-                  "text-gray-700 line-through"
-                }`}>
-                  {slot.time.split(" – ")[1]}
-                </span>
-
-                {/* Status badge */}
-                {isPast && (
-                  <span className="mt-1 text-[8px] font-black uppercase tracking-widest bg-white/5 text-gray-600 px-2 py-0.5 rounded-full border border-white/10">
-                    PAST
+                  {/* Start time */}
+                  <span className={`text-sm font-black tracking-wide font-heading ${isSelected ? "text-[#22c55e]" :
+                    isAvailable ? "text-[#22c55e] group-hover:text-[#4ade80]" :
+                      "text-gray-600 line-through"
+                    }`}>
+                    {slot.time.split(" – ")[0]}
                   </span>
-                )}
-                {isBusy && (
-                  <span className="mt-1 text-[8px] font-black uppercase tracking-widest bg-red-950/60 text-red-500 px-2 py-0.5 rounded-full border border-red-800/40">
-                    FULL
+
+                  {/* Arrow divider */}
+                  <span className={`text-[10px] font-bold ${isAvailable ? "text-[#22c55e]/50" : "text-gray-700"
+                    }`}>↓</span>
+
+                  {/* End time */}
+                  <span className={`text-[11px] font-semibold ${isSelected ? "text-[#22c55e]/80" :
+                    isAvailable ? "text-[#22c55e]/60 group-hover:text-[#22c55e]/80" :
+                      "text-gray-700 line-through"
+                    }`}>
+                    {slot.time.split(" – ")[1]}
                   </span>
-                )}
-                {isSelected && (
-                  <span className="mt-1 text-[8px] font-black uppercase tracking-widest bg-[#22c55e]/20 text-[#22c55e] px-2 py-0.5 rounded-full border border-[#22c55e]/40">
-                    ✓ SELECTED
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+
+                  {/* Status badge */}
+                  {isPast && (
+                    <span className="mt-1 text-[8px] font-black uppercase tracking-widest bg-white/5 text-gray-600 px-2 py-0.5 rounded-full border border-white/10">
+                      PAST
+                    </span>
+                  )}
+                  {isBusy && (
+                    <span className="mt-1 text-[8px] font-black uppercase tracking-widest bg-red-950/60 text-red-500 px-2 py-0.5 rounded-full border border-red-800/40">
+                      FULL
+                    </span>
+                  )}
+                  {isSelected && (
+                    <span className="mt-1 text-[8px] font-black uppercase tracking-widest bg-[#22c55e]/20 text-[#22c55e] px-2 py-0.5 rounded-full border border-[#22c55e]/40">
+                      ✓ SELECTED
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         )}
       </div>
 
@@ -493,7 +546,7 @@ export default function Reservation() {
           <h3 className="text-xl font-heading font-black text-white uppercase mb-6 border-b border-white/10 pb-4">
             Booking Summary
           </h3>
-          
+
           {selectedSlots.length > 0 ? (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div className="space-y-4">
@@ -519,7 +572,7 @@ export default function Reservation() {
                     ))}
                   </div>
                 </div>
-                
+
                 <div className="flex flex-col gap-3 pt-4">
                   <span className="text-gray-400 font-medium flex items-center gap-2"><Users className="w-4 h-4" /> Select Number of Players</span>
                   <div className="flex flex-wrap items-center gap-2 bg-[#111111] p-2 rounded-xl border border-white/10">
@@ -535,7 +588,7 @@ export default function Reservation() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="space-y-3 pt-4 border-t border-white/10">
                 {/* Name Input */}
                 <div className="flex flex-col gap-1">
@@ -550,9 +603,8 @@ export default function Reservation() {
                       setCustomerName(val);
                       setNameError(validateName(val));
                     }}
-                    className={`w-full bg-[#111111] border rounded-xl p-3 text-white focus:outline-none text-sm transition-colors ${
-                      nameError ? "border-red-500 focus:border-red-400" : "border-white/10 focus:border-[#00D4FF]"
-                    }`}
+                    className={`w-full bg-[#111111] border rounded-xl p-3 text-white focus:outline-none text-sm transition-colors ${nameError ? "border-red-500 focus:border-red-400" : "border-white/10 focus:border-[#00D4FF]"
+                      }`}
                   />
                   {nameError && <p className="text-red-400 text-xs font-medium pl-1">{nameError}</p>}
                 </div>
@@ -570,25 +622,23 @@ export default function Reservation() {
                       setPhoneNumber(val);
                       setPhoneError(validatePhone(val));
                     }}
-                    className={`w-full bg-[#111111] border rounded-xl p-3 text-white focus:outline-none text-sm transition-colors ${
-                      phoneError ? "border-red-500 focus:border-red-400" : "border-white/10 focus:border-[#00D4FF]"
-                    }`}
+                    className={`w-full bg-[#111111] border rounded-xl p-3 text-white focus:outline-none text-sm transition-colors ${phoneError ? "border-red-500 focus:border-red-400" : "border-white/10 focus:border-[#00D4FF]"
+                      }`}
                   />
                   {phoneError && <p className="text-red-400 text-xs font-medium pl-1">{phoneError}</p>}
                 </div>
-                </div>
+              </div>
 
               <div className="pt-6 border-t border-white/10">
                 <div className="flex justify-between items-end mb-6">
                   <span className="text-gray-400 font-medium">Total ({selectedSlots.length} {selectedSlots.length === 1 ? 'Hour' : 'Hours'})</span>
                   <span className="text-4xl font-heading font-black text-[#DC2626]">₹{getPrice(activeTab, players, selectedSlots.length)}</span>
                 </div>
-                <button 
-                  onClick={handleReservation}
-                  disabled={isSubmitting}
-                  className="w-full py-4 bg-[#DC2626] hover:bg-[#b91c1c] text-white font-heading font-black uppercase tracking-widest rounded-xl transition-all shadow-[0_0_20px_rgba(220,38,38,0.4)] hover:shadow-[0_0_30px_rgba(220,38,38,0.6)] flex justify-center items-center gap-2 active:scale-95"
+                <button
+                  onClick={handleContinue}
+                  className="w-full py-4 bg-[#DC2626] hover:bg-[#b91c1c] text-white font-heading font-black uppercase tracking-widest rounded-xl transition-all shadow-[0_0_20px_rgba(220,38,38,0.4)] hover:shadow-[0_0_30px_rgba(220,38,38,0.6)] flex justify-center items-center gap-2 active:scale-95 cursor-pointer"
                 >
-                  {isSubmitting ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : "Confirm Reservation"}
+                  Continue to Booking
                 </button>
               </div>
             </motion.div>
@@ -600,6 +650,205 @@ export default function Reservation() {
           )}
         </div>
       </div>
+
+      {/* Confirmation & Success Dialog Modal */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+            {/* Dark blur backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => { if (!isSubmitting && !isSuccess) setIsModalOpen(false); }}
+              className="absolute inset-0 bg-[#000000]/80 backdrop-blur-md cursor-pointer"
+            />
+
+            {/* Modal Box */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ type: "spring", duration: 0.5 }}
+              className="relative bg-[#0d0d0d] border border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-[0_0_50px_rgba(0,0,0,0.85)] overflow-hidden z-10 flex flex-col gap-6"
+            >
+              {/* Premium top gradient line */}
+              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#DC2626] via-[#FF4444] to-[#00D4FF] shadow-[0_0_15px_rgba(220,38,38,0.5)]" />
+
+              {!isSuccess ? (
+                /* Confirmation Screen */
+                <motion.div
+                  key="confirm-screen"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex flex-col gap-5 w-full"
+                >
+                  <div className="text-center">
+                    <h4 className="text-2xl font-heading font-black text-white uppercase tracking-widest mb-1 flex justify-center items-center gap-2">
+                      <Zap className="w-5 h-5 text-[#DC2626] animate-pulse" /> Confirm Your Booking
+                    </h4>
+                    <p className="text-gray-400 text-xs font-semibold uppercase tracking-wider">Please verify your session details</p>
+                  </div>
+
+                  <div className="bg-[#111111]/80 border border-white/5 rounded-2xl p-5 space-y-4 font-sans text-sm">
+                    <div className="flex justify-between items-center py-1.5 border-b border-white/5">
+                      <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Gamer Name</span>
+                      <span className="text-white font-bold">{customerName}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-1.5 border-b border-white/5">
+                      <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Mobile Number</span>
+                      <span className="text-[#00D4FF] font-bold">{phoneNumber}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-1.5 border-b border-white/5">
+                      <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Gaming Zone</span>
+                      <span className="text-white font-bold">{activeTab} Zone</span>
+                    </div>
+                    <div className="flex justify-between items-center py-1.5 border-b border-white/5">
+                      <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Gaming Station</span>
+                      <span className="text-[#00D4FF] font-bold">{activeTab} {selectedStation}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-1.5 border-b border-white/5">
+                      <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Session Date</span>
+                      <span className="text-white font-bold">{selectedDate}</span>
+                    </div>
+                    <div className="flex justify-between items-start py-1.5 border-b border-white/5 gap-4">
+                      <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider flex-shrink-0">Booked Slots</span>
+                      <div className="flex flex-wrap gap-1.5 justify-end">
+                        {selectedSlots.map((s, i) => (
+                          <span key={i} className="px-2 py-0.5 bg-[#00D4FF]/10 text-[#00D4FF] rounded-md text-[10px] font-black border border-[#00D4FF]/20">
+                            {s.time}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center py-1.5">
+                      <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">No. of Players</span>
+                      <span className="text-white font-bold">{players} {players === 1 ? "Gamer" : "Gamers"}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between items-center px-4 py-3 bg-red-950/20 border border-red-900/20 rounded-2xl">
+                    <span className="text-gray-400 text-xs font-bold uppercase tracking-wider">Total Amount</span>
+                    <span className="text-3xl font-heading font-black text-[#DC2626] drop-shadow-[0_0_10px_rgba(220,38,38,0.3)]">
+                      ₹{getPrice(activeTab, players, selectedSlots.length)}
+                    </span>
+                  </div>
+
+                  <p className="text-gray-500 text-[10px] text-center leading-relaxed">
+                    * Please arrive at the V1 Gaming Center at least 10 minutes before your slot begins.
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row gap-3 mt-2">
+                    <button
+                      onClick={() => setIsModalOpen(false)}
+                      disabled={isSubmitting}
+                      className="w-full sm:w-1/3 py-3.5 border border-white/10 hover:border-white/20 text-gray-400 hover:text-white rounded-xl text-xs font-heading font-bold uppercase tracking-widest transition-all cursor-pointer text-center active:scale-95"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={handleReservation}
+                      disabled={isSubmitting}
+                      className="w-full sm:w-2/3 py-3.5 bg-[#DC2626] hover:bg-[#b91c1c] disabled:bg-[#b91c1c]/50 text-white rounded-xl text-xs font-heading font-black uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(220,38,38,0.3)] hover:shadow-[0_0_25px_rgba(220,38,38,0.5)] flex justify-center items-center gap-2 cursor-pointer active:scale-95"
+                    >
+                      {isSubmitting ? (
+                        <><Loader2 className="w-4 h-4 animate-spin" /> Confirming...</>
+                      ) : (
+                        "Confirm Reservation"
+                      )}
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                /* Success Screen */
+                <motion.div
+                  key="success-screen"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: "spring", duration: 0.6 }}
+                  className="flex flex-col items-center justify-center text-center py-4 w-full"
+                >
+                  {/* Success Animated Glow & Checkmark */}
+                  <div className="w-20 h-20 rounded-full bg-emerald-950/20 border-2 border-emerald-500 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(16,185,129,0.3)] relative overflow-hidden">
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                      className="absolute inset-0 bg-emerald-500/10 rounded-full"
+                    />
+                    <motion.div
+                      initial={{ scale: 0, rotate: -45 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ delay: 0.2, type: "spring", stiffness: 200, damping: 15 }}
+                      className="z-10"
+                    >
+                      <Check className="w-10 h-10 text-emerald-400" strokeWidth={4.5} />
+                    </motion.div>
+                  </div>
+
+                  {/* Success Texts */}
+                  <h4 className="text-3xl font-heading font-black text-white uppercase tracking-wider mb-2">
+                    Booking Confirmed!
+                  </h4>
+                  <p className="text-xl font-heading font-extrabold text-[#00D4FF] uppercase tracking-wide px-2 drop-shadow-[0_0_15px_rgba(0,212,255,0.4)] animate-bounce mt-1">
+                    See you at V1 Gaming! 🎮
+                  </p>
+                  <p className="text-gray-400 text-xs font-bold tracking-wider uppercase mt-1 mb-6">
+                    Your gaming station is ready!
+                  </p>
+
+                  {/* Receipt Summary block */}
+                  <div className="w-full bg-[#111111]/90 border border-white/5 rounded-2xl p-4 mb-6 space-y-2.5 text-left font-sans text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-gray-500 font-bold uppercase">Gamer</span>
+                      <span className="text-white font-bold">{customerName}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-500 font-bold uppercase">Station</span>
+                      <span className="text-[#00D4FF] font-black">{activeTab} {selectedStation}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-500 font-bold uppercase">Date</span>
+                      <span className="text-white font-bold">{selectedDate}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-500 font-bold uppercase">Slots</span>
+                      <span className="text-emerald-400 font-bold text-right max-w-[200px] truncate">
+                        {selectedSlots.map(s => s.time.split(" – ")[0]).join(", ")}
+                      </span>
+                    </div>
+                    <div className="flex justify-between border-t border-white/5 pt-2 mt-2">
+                      <span className="text-gray-400 font-bold uppercase">Amount Paid</span>
+                      <span className="text-[#DC2626] font-black text-sm">₹{getPrice(activeTab, players, selectedSlots.length)}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-[10px] text-gray-500 max-w-sm mb-6 leading-relaxed">
+                    Please take a screenshot of this booking receipt when arriving at the counter.
+                  </p>
+
+                  <div className="w-full space-y-2 flex flex-col mt-2">
+                    <button
+                      onClick={handleCloseSuccessModal}
+                      className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-heading font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] active:scale-95 cursor-pointer text-center"
+                    >
+                      Awesome, Let&apos;s Play! 🎮
+                    </button>
+                    <button
+                      onClick={handleWhatsAppShare}
+                      className="w-full py-2.5 bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/30 text-[#25D366] rounded-xl text-xs font-heading font-black uppercase tracking-widest transition-all active:scale-95 cursor-pointer text-center flex justify-center items-center gap-2"
+                    >
+                      Resend to WhatsApp 💬
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
     </div>
   );

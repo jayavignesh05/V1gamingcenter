@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="bg-[#111111] border-t border-white/5 pt-16 pb-8 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          
+
           {/* Brand */}
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="flex items-center gap-1 mb-4">
@@ -56,9 +56,9 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-gray-400 text-sm font-medium">
                 <MapPin className="w-5 h-5 text-[#00D4FF] flex-shrink-0" />
-                <a 
-                  href="https://maps.app.goo.gl/EMnAZ5Kd7Yp7dCUr8" 
-                  target="_blank" 
+                <a
+                  href="https://maps.app.goo.gl/EMnAZ5Kd7Yp7dCUr8"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#00D4FF] transition-colors"
                 >

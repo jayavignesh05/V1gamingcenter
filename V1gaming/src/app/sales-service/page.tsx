@@ -6,14 +6,14 @@ import { motion } from "framer-motion";
 
 export default function SalesService() {
   const sales = [
-    { 
-      title: "PS5 Console & Accessories", 
+    {
+      title: "PS5 Console & Accessories",
       image: "/images/ps5.jpg",
       desc: "Buy brand new or certified pre-owned PS5 Consoles, DualSense Wireless Controllers, Pulse 3D Audio Headsets, and other official Sony accessories.",
       whatsappQuery: "Hi V1 Gaming Cafe, I am looking to buy a PS5 Console or related PS5 accessories. Please share availability and best prices."
     },
-    { 
-      title: "PS4 Console & Accessories", 
+    {
+      title: "PS4 Console & Accessories",
       image: "/images/ps4.jpg",
       desc: "Buy certified pre-owned PS4 Slim or Pro Consoles, DualShock 4 Wireless Controllers, charging docks, and classic ecosystem accessories.",
       whatsappQuery: "Hi V1 Gaming Cafe, I am looking to buy a PS4 Console or related PS4 accessories. Please share availability and best prices."
@@ -21,25 +21,25 @@ export default function SalesService() {
   ];
 
   const services = [
-    { 
-      title: "Console Deep Clean", 
-      desc: "Thermal paste replacement, heatsink clearing, and full internal dust removal to resolve loud fan issues.", 
-      icon: <Settings className="w-6 h-6 text-[#00D4FF]" /> 
+    {
+      title: "Console Deep Clean",
+      desc: "Thermal paste replacement, heatsink clearing, and full internal dust removal to resolve loud fan issues.",
+      icon: <Settings className="w-6 h-6 text-[#00D4FF]" />
     },
-    { 
-      title: "Controller Repair", 
-      desc: "Stick drift fix, analog replacement, sticky button fixing, and replacement batteries for DualSense & DS4.", 
-      icon: <Wrench className="w-6 h-6 text-[#00D4FF]" /> 
+    {
+      title: "Controller Repair",
+      desc: "Stick drift fix, analog replacement, sticky button fixing, and replacement batteries for DualSense & DS4.",
+      icon: <Wrench className="w-6 h-6 text-[#00D4FF]" />
     },
-    { 
-      title: "Disc Drive Fix", 
-      desc: "Laser lens calibration & replacement, mechanical alignment, and resolve disc feeding or reading issues.", 
-      icon: <MonitorSmartphone className="w-6 h-6 text-[#00D4FF]" /> 
+    {
+      title: "Disc Drive Fix",
+      desc: "Laser lens calibration & replacement, mechanical alignment, and resolve disc feeding or reading issues.",
+      icon: <MonitorSmartphone className="w-6 h-6 text-[#00D4FF]" />
     },
-    { 
-      title: "OS & Warranty", 
-      desc: "Software corruption repairs, system reinstalls, hard drive upgrades, and official warranty advisory services.", 
-      icon: <ShieldCheck className="w-6 h-6 text-[#00D4FF]" /> 
+    {
+      title: "OS & Warranty",
+      desc: "Software corruption repairs, system reinstalls, hard drive upgrades, and official warranty advisory services.",
+      icon: <ShieldCheck className="w-6 h-6 text-[#00D4FF]" />
     },
   ];
 
@@ -50,7 +50,7 @@ export default function SalesService() {
       <div className="absolute bottom-[20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#00D4FF]/5 blur-[150px] pointer-events-none -z-10" />
 
       {/* Page Header */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -69,9 +69,9 @@ export default function SalesService() {
       </motion.div>
 
       <div className="flex flex-col lg:flex-row gap-16 relative z-10">
-        
+
         {/* ==================== SALES SECTION ==================== */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -32 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
@@ -85,7 +85,7 @@ export default function SalesService() {
               </h2>
               <ShoppingBag className="w-6 h-6 text-gray-500" />
             </div>
-            
+
             <p className="text-sm text-gray-400 font-medium leading-relaxed">
               We sell brand new and certified pre-owned PlayStation consoles along with all official accessories and custom add-ons. Select an ecosystem below to chat with us:
             </p>
@@ -94,17 +94,17 @@ export default function SalesService() {
           {/* Ecosystem Cards (Premium Responsive Landscape Layout) */}
           <div className="flex flex-col gap-8">
             {sales.map((item, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="bg-gradient-to-b from-[#111111] to-[#060606] border border-white/10 rounded-2xl overflow-hidden flex flex-col md:flex-row transition-all duration-500 ease-out group hover:border-[#DC2626]/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.25)] hover:-translate-y-1.5 transform-gpu will-change-transform"
               >
                 {/* Product Image banner with local covers */}
                 <div className="relative h-48 md:h-auto md:w-2/5 overflow-hidden border-b md:border-b-0 md:border-r border-white/5 bg-[#090909] flex-shrink-0">
                   <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#111111] via-transparent to-transparent z-10" />
-                  <img 
-                    src={item.image} 
-                    alt={item.title} 
-                    className="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-108 transition-all duration-500 ease-out" 
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-108 transition-all duration-500 ease-out"
                   />
                 </div>
 
@@ -118,13 +118,13 @@ export default function SalesService() {
                       {item.desc}
                     </p>
                   </div>
-                  
+
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-white/5 mt-auto">
                     <div className="text-[#00D4FF] font-heading font-black text-xs uppercase tracking-wider flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse" />
                       Contact for Pricing
                     </div>
-                    <a 
+                    <a
                       href={`https://wa.me/919092095300?text=${encodeURIComponent(item.whatsappQuery)}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -140,7 +140,7 @@ export default function SalesService() {
         </motion.div>
 
         {/* ==================== SERVICE SECTION ==================== */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: 32 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
@@ -154,8 +154,8 @@ export default function SalesService() {
 
           <div className="space-y-4 mb-10">
             {services.map((svc, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="glass-panel p-5 flex flex-col sm:flex-row items-start sm:items-center gap-6 group hover:border-[#00D4FF]/40 hover:shadow-[0_0_20px_rgba(0,212,255,0.15)] transition-all duration-300 transform-gpu will-change-transform"
               >
                 <div className="p-3 bg-[#000000] rounded-xl border border-white/5 group-hover:border-[#00D4FF]/30 transition-colors">
@@ -188,7 +188,7 @@ export default function SalesService() {
               Have questions about repair turnaround times, pricing, or custom hardware troubleshooting? Chat directly with our diagnostics experts on WhatsApp for instant assistance!
             </p>
 
-            <a 
+            <a
               href="https://wa.me/919092095300?text=Hi%20V1%20Gaming%20Cafe%2C%20I%20have%20an%20inquiry%20regarding%20my%20console%2Fcontroller%20repair%20service."
               target="_blank"
               rel="noopener noreferrer"
