@@ -327,7 +327,7 @@ export default function Home() {
                     </span>
                     <motion.div
                       animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      transition={{ duration: 0.4, ease: easeCustom }}
                       className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-[#DC2626] font-heading font-black text-lg group-hover:border-[#DC2626]/30 flex-shrink-0"
                     >
                       +
@@ -341,7 +341,7 @@ export default function Home() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.15, ease: "easeOut" }}
+                        transition={{ duration: 0.4, ease: easeCustom }}
                         className="overflow-hidden border-t border-white/5"
                       >
                         <div className="p-6 text-gray-400 text-xs sm:text-sm leading-relaxed font-mono font-medium bg-[#080808]/50">
