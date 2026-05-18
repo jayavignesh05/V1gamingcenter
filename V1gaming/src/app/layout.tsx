@@ -266,7 +266,7 @@ export default function RootLayout({
           strategy="beforeInteractive"
         />
       </head>
-      <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#000000] text-gray-200 font-sans noise-bg">
+      <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#000000] text-gray-200 font-sans">
         <Header />
         <div className="flex-1">
           {children}
