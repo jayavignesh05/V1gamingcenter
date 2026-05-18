@@ -52,7 +52,8 @@ export default function SalesService() {
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.6 }}
         className="text-center mb-20 relative z-10"
       >
@@ -73,7 +74,8 @@ export default function SalesService() {
         {/* ==================== SALES SECTION ==================== */}
         <motion.div
           initial={{ opacity: 0, x: -32 }}
-          animate={{ opacity: 1, x: 0 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 }}
           className="w-full lg:w-1/2 flex flex-col gap-8"
         >
@@ -142,7 +144,8 @@ export default function SalesService() {
         {/* ==================== SERVICE SECTION ==================== */}
         <motion.div
           initial={{ opacity: 0, x: 32 }}
-          animate={{ opacity: 1, x: 0 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 }}
           className="w-full lg:w-1/2 flex flex-col"
         >
