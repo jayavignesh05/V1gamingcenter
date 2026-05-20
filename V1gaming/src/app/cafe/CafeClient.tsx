@@ -7,10 +7,7 @@ import {
   Coffee,
   Pizza,
   Flame,
-  Search,
   Sparkles,
-  MessageCircle,
-  Clock,
   CheckCircle2,
 } from "lucide-react";
 
@@ -255,71 +252,6 @@ export default function CafeClient() {
           Fresh snacks, hot meals, and high-energy drinks delivered straight to your gaming desk. Keep playing, we will take care of the cravings!
         </p>
       </motion.div>
-
-      {/* Desk Order Callout */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className="max-w-4xl mx-auto mb-10 p-6 rounded-3xl border border-[#DC2626]/20 bg-gradient-to-r from-[#DC2626]/10 to-transparent backdrop-blur-md relative z-10 flex flex-col md:flex-row items-center justify-between gap-6"
-      >
-        <div className="flex gap-4 items-center">
-          <div className="w-12 h-12 rounded-2xl bg-[#DC2626]/20 border border-[#DC2626]/30 flex items-center justify-center text-[#DC2626] flex-shrink-0 animate-bounce">
-            <Clock className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="font-heading font-black text-white uppercase text-base sm:text-lg tracking-wide">
-              Quick Desk Delivery
-            </h3>
-            <p className="text-gray-400 text-xs sm:text-sm font-medium mt-0.5">
-              Call our attendants or send a WhatsApp order. We serve it hot directly to your PC or Console station.
-            </p>
-          </div>
-        </div>
-        <a
-          href="https://wa.me/919092095300?text=Hi%20V1%20Gaming,%20I'd%20like%20to%20order%20some%20food%20to%20my%20gaming%20station."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 px-5 py-3 rounded-xl font-heading font-black text-xs uppercase tracking-wider text-white bg-[#25D366] hover:bg-[#20ba5a] transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(37,211,102,0.3)]"
-        >
-          <MessageCircle className="w-4 h-4 fill-white" />
-          Order via WhatsApp
-        </a>
-      </motion.div>
-
-      {/* Filter and Search Bar */}
-      <div className="max-w-6xl mx-auto mb-10 relative z-10 flex flex-col lg:flex-row gap-4 items-center justify-between">
-        {/* Search */}
-        <div className="relative w-full lg:max-w-sm">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500" />
-          <input
-            type="text"
-            placeholder="Search items, tags..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 bg-[#0A0A0A] border border-white/10 rounded-xl text-sm font-medium text-white placeholder-gray-500 focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-all"
-          />
-        </div>
-
-        {/* Categories (Horizontal Scrollable on Mobile) */}
-        <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 no-scrollbar justify-start lg:justify-end">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border whitespace-nowrap transition-all duration-300 ${
-                activeCategory === cat.id
-                  ? "bg-[#DC2626] border-[#DC2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]"
-                  : "bg-white/5 border-white/10 text-gray-400 hover:border-white/20 hover:text-white"
-              }`}
-            >
-              {cat.icon}
-              {cat.name}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Menu Grid */}
       <div className="max-w-6xl mx-auto relative z-10">
         <AnimatePresence mode="popLayout">
