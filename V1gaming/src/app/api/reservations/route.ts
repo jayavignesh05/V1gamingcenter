@@ -43,6 +43,8 @@ export async function POST(request: Request) {
       console_id: string;
       station_id: string;
       players: number;
+      zone_type?: string;
+      station_name?: string;
     };
     try {
       body = decrypt(envelope.d);
@@ -50,7 +52,19 @@ export async function POST(request: Request) {
       return encryptedJson({ error: 'Invalid or tampered request payload' }, 400);
     }
 
-    const { customer_name, phone_number, booking_date, time_slots, console_id, station_id, players } = body;
+    const { customer_name, phone_number, booking_date, time_slots, console_id, station_id, players, zone_type, station_name } = body;
+
+    console.log("🎮 TiDB Cloud Serverless Booking Interceptor:", {
+      customer_name,
+      phone_number,
+      booking_date,
+      time_slots,
+      console_id,
+      station_id,
+      players,
+      zone_type,
+      station_name
+    });
 
     // ── Validate name ──
     const nameTrimmed = customer_name?.trim() ?? "";
@@ -96,11 +110,11 @@ export async function POST(request: Request) {
 
     // Insert all slots — each slot row stores players count too
     const values = time_slots.map((slot: string) => [
-      customer_name, phone_number, booking_date, slot, console_id, station_id, players ?? 1
+      customer_name, phone_number, booking_date, slot, console_id, station_id, players ?? 1, zone_type ?? `${console_id} Zone`, station_name ?? `${console_id} ${station_id}`
     ]);
 
     await pool.query(
-      'INSERT INTO reservations (customer_name, phone_number, booking_date, time_slot, console_id, station_id, players) VALUES ?',
+      'INSERT INTO reservations (customer_name, phone_number, booking_date, time_slot, console_id, station_id, players, zone_type, station_name) VALUES ?',
       [values]
     );
 

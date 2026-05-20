@@ -8,7 +8,6 @@ import { easeCustom } from "./transitions";
 export default function FinalCta() {
   return (
     <section className="relative z-10 py-24 bg-[#000000] border-t border-white/5 overflow-hidden">
-      {/* GPU Accelerated background layout overlays */}
       <div className="absolute inset-0 bg-[url('/hero_bg.png')] bg-cover bg-center opacity-10 transform-gpu will-change-transform" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#000000]/80 via-transparent to-[#000000]/80 transform-gpu will-change-transform" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#DC2626]/10 rounded-full blur-[120px] transform-gpu will-change-transform" />

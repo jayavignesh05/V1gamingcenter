@@ -14,8 +14,7 @@ export default function InquiryForm() {
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const text = `Hi V1gaming!%0A%0AMy name is ${formData.name}.%0APhone: ${formData.phone}%0A%0A${formData.message}`;
-    // Use an example number for WhatsApp link
-    window.open(`https://wa.me/919876543210?text=${text}`, "_blank");
+    window.open(`https://wa.me/919092095300?text=${text}`, "_blank");
   };
 
   return (
@@ -28,7 +27,6 @@ export default function InquiryForm() {
           transition={{ duration: 0.6 }}
           className="glass-panel p-8 sm:p-12 relative overflow-hidden"
         >
-          {/* Decorative glow */}
           <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-green-500/10 blur-3xl rounded-full pointer-events-none"></div>
 
           <div className="text-center mb-10 relative z-10">

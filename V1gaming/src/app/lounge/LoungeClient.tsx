@@ -14,14 +14,28 @@ export default function LoungeClient() {
   ];
 
   const bookingOptions = [
-    { title: "Small Squad", capacity: "2-4 Players", desc: "Perfect for intimate gaming sessions." },
-    { title: "Full Party", capacity: "5-8 Players", desc: "Ideal for birthday celebrations and tournaments." },
-    { title: "Private Event", capacity: "Max Capacity", desc: "Book the entire lounge for yourself." },
+    {
+      title: "Small Squad",
+      capacity: "2-4 Players",
+      desc: "Perfect for intimate gaming sessions.",
+      image: "/images/small_squad.png",
+    },
+    {
+      title: "Full Party",
+      capacity: "5-8 Players",
+      desc: "Ideal for birthday celebrations and tournaments.",
+      image: "/images/full_party.png",
+    },
+    {
+      title: "Private Event",
+      capacity: "Max Capacity",
+      desc: "Book the entire lounge for yourself.",
+      image: "/images/private_event.png",
+    },
   ];
 
   return (
     <main className="min-h-screen pb-24 relative overflow-hidden bg-[#000000] selection:bg-[#FF006E]/30">
-      {/* Hero */}
       <section className="relative w-full h-[60vh] flex items-center justify-center pt-20 border-b border-white/5">
         <div className="absolute inset-0 bg-[url('/images/viplounge.jpg')] bg-cover bg-center opacity-30 mix-blend-luminosity"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/80 to-transparent"></div>
@@ -59,7 +73,6 @@ export default function LoungeClient() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 items-stretch">
-          {/* Pricing & CTA */}
           <div className="flex flex-col gap-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -92,7 +105,6 @@ export default function LoungeClient() {
             </motion.div>
           </div>
 
-          {/* Features */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -112,7 +124,6 @@ export default function LoungeClient() {
           </motion.div>
         </div>
 
-        {/* Group Booking Options */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -134,9 +145,15 @@ export default function LoungeClient() {
               transition={{ duration: 0.4, delay: idx * 0.1 }}
               className="relative h-64 md:h-80 rounded-2xl overflow-hidden group border border-white/10 hover:border-[#FF006E]/40 transition-colors"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#1a0a0f] to-[#0a0a0a] z-0"></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/40 to-transparent z-10"></div>
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF006E]/5 rounded-full blur-2xl transform-gpu"></div>
+              {opt.image && (
+                <img
+                  src={opt.image}
+                  alt={opt.title}
+                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out z-0"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/65 to-transparent z-10"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF006E]/10 rounded-full blur-2xl transform-gpu z-10"></div>
               <div className="absolute inset-0 z-20 p-8 flex flex-col justify-end">
                 <h3 className="text-2xl font-heading font-black text-white uppercase mb-1">{opt.title}</h3>
                 <div className="text-[#FF006E] font-bold text-sm uppercase tracking-wider mb-3">{opt.capacity}</div>

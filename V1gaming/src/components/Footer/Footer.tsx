@@ -1,26 +1,31 @@
 import { MapPin, Mail, Phone, Gamepad2 } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
+  const links = [
+    { name: "Home", path: "/" },
+    { name: "Gaming Zones", path: "/zones" },
+    { name: "VIP Lounge", path: "/lounge" },
+    { name: "Sales & Service", path: "/sales-service" },
+  ];
+
   return (
     <footer className="bg-[#111111] border-t border-white/5 pt-16 pb-8 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
 
-          {/* Brand */}
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="flex items-center gap-1 mb-4">
-              <Image
+              <img
                 src="/images/V1logo.png"
                 alt="V1 Gaming Logo"
-                width={56}
-                height={56}
                 className="h-12 w-12 object-contain flex-shrink-0"
               />
               <span className="font-heading font-black text-xl tracking-wider text-white uppercase leading-none">
-                V1<span className="text-[#DC2626]">gaming</span><span className="text-gray-400 font-semibold">cafe</span>
+                V<span className="text-[#DC2626]">1</span>
+                <span className="">gaming</span>
+                <span className="text-[#DC2626]">cafe</span>
               </span>
             </Link>
             <p className="text-gray-400 text-sm font-medium mb-6">
@@ -36,21 +41,19 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h4 className="font-heading font-black text-white uppercase mb-6 tracking-widest">Quick Links</h4>
             <ul className="space-y-3">
-              {["Home", "Gaming Zones", "VIP Lounge", "Sales & Service"].map((link) => (
-                <li key={link}>
-                  <Link href="#" className="text-gray-400 hover:text-[#DC2626] text-sm font-medium transition-colors">
-                    {link}
+              {links.map((link) => (
+                <li key={link.name}>
+                  <Link href={link.path} className="text-gray-400 hover:text-[#DC2626] text-sm font-medium transition-colors">
+                    {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Find Us */}
           <div className="col-span-1 md:col-span-2">
             <h4 className="font-heading font-black text-white uppercase mb-6 tracking-widest">Find Us</h4>
             <ul className="space-y-4">
@@ -81,7 +84,12 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-gray-500">
-          <p>&copy; {new Date().getFullYear()} V1gaming Center. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} V1gaming Center. All rights reserved.{" "}
+            <Link href="/admin" className="hover:text-white/40 transition-colors ml-1" title="Admin Portal">
+              ⚙
+            </Link>
+          </p>
           <p className="flex items-center gap-2">Built with passion for gamers <Gamepad2 className="w-4 h-4 text-[#FF006E]" /></p>
         </div>
       </div>

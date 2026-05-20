@@ -44,7 +44,6 @@ export default function HowItWorks() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          {/* connecting line */}
           <div className="hidden md:block absolute top-12 left-1/3 right-1/3 h-px bg-gradient-to-r from-transparent via-[#DC2626]/40 to-transparent" />
 
           {steps.map((s, idx) => (

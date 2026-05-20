@@ -23,7 +23,7 @@ const ZONE_STATIONS: Record<string, string[]> = {
   PS4: ["Station 1", "Station 2", "Station 3", "Station 4"],
   Simulation: ["Station 1", "Station 2"],
   VR: ["Station 1", "Station 2", "Station 3"],
-  "Pvt Lounge": ["Station 1"],
+  "Private Lounge": ["Station 1"],
   "Celebrations Lounge": ["Station 1"],
   "OTT Lounge": ["Station 1"],
 };
@@ -47,11 +47,11 @@ export default function Reservation() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState<"PS5" | "PS4" | "Simulation" | "VR" | "Pvt Lounge" | "Celebrations Lounge" | "OTT Lounge">("PS5");
+  const [activeTab, setActiveTab] = useState<"PS5" | "PS4" | "Simulation" | "VR" | "Private Lounge" | "Celebrations Lounge" | "OTT Lounge">("PS5");
 
   useEffect(() => {
     const zone = searchParams.get("zone");
-    const validTabs = ["PS5", "PS4", "Simulation", "VR", "Pvt Lounge", "Celebrations Lounge", "OTT Lounge"];
+    const validTabs = ["PS5", "PS4", "Simulation", "VR", "Private Lounge", "Celebrations Lounge", "OTT Lounge"];
     if (zone && validTabs.includes(zone)) {
       setActiveTab(zone as any);
     }
@@ -180,7 +180,7 @@ export default function Reservation() {
         // 4-player rate: ₹100/player/hr
         return numPlayers * (100 * numHours);
       }
-    } else if (type === "Pvt Lounge") {
+    } else if (type === "Private Lounge") {
       if (numPlayers === 1) {
         return 400 + (numHours - 1) * 400;
       } else {
@@ -245,7 +245,9 @@ export default function Reservation() {
         time_slots: selectedSlots.map(s => s.time),
         console_id: activeTab,
         station_id: selectedStation,
-        players: players
+        players: players,
+        zone_type: `${activeTab} Zone`,
+        station_name: `${activeTab} ${selectedStation}`
       });
 
       const res = await fetch("/api/reservations", {
@@ -395,7 +397,7 @@ export default function Reservation() {
 
         {/* Tabs - Sleek horizontal scroll on mobile, wrap grid on desktop */}
         <div className="flex flex-nowrap overflow-x-auto gap-2 mb-8 pb-3 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
-          {["PS5", "PS4", "Simulation", "VR", "Pvt Lounge", "Celebrations Lounge", "OTT Lounge"].map((tab) => (
+          {["PS5", "PS4", "Simulation", "VR", "Private Lounge", "Celebrations Lounge", "OTT Lounge"].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab as any)}

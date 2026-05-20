@@ -45,11 +45,9 @@ export default function SalesService() {
 
   return (
     <main className="min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto selection:bg-[#00D4FF]/30 relative overflow-hidden">
-      {/* Background ambient glows (Static for lag-free rendering) */}
       <div className="absolute top-[10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-[#DC2626]/5 blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-[20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#00D4FF]/5 blur-[150px] pointer-events-none -z-10" />
 
-      {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +69,6 @@ export default function SalesService() {
 
       <div className="flex flex-col lg:flex-row gap-16 relative z-10">
 
-        {/* ==================== SALES SECTION ==================== */}
         <motion.div
           initial={{ opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -79,7 +76,6 @@ export default function SalesService() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="w-full lg:w-1/2 flex flex-col gap-8"
         >
-          {/* Section title */}
           <div>
             <div className="mb-6 border-b border-white/10 pb-4 flex items-center justify-between">
               <h2 className="text-3xl font-heading font-black text-white uppercase flex items-center gap-3">
@@ -93,14 +89,12 @@ export default function SalesService() {
             </p>
           </div>
 
-          {/* Ecosystem Cards (Premium Responsive Landscape Layout) */}
           <div className="flex flex-col gap-8">
             {sales.map((item, idx) => (
               <div
                 key={idx}
                 className="bg-gradient-to-b from-[#111111] to-[#060606] border border-white/10 rounded-2xl overflow-hidden flex flex-col md:flex-row transition-all duration-500 ease-out group hover:border-[#DC2626]/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.25)] hover:-translate-y-1.5 transform-gpu will-change-transform"
               >
-                {/* Product Image banner with local covers */}
                 <div className="relative h-48 md:h-auto md:w-2/5 overflow-hidden border-b md:border-b-0 md:border-r border-white/5 bg-[#090909] flex-shrink-0">
                   <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#111111] via-transparent to-transparent z-10" />
                   <img
@@ -110,7 +104,6 @@ export default function SalesService() {
                   />
                 </div>
 
-                {/* Content */}
                 <div className="p-6 flex flex-col justify-between flex-grow">
                   <div>
                     <h3 className="text-xl font-heading font-black text-white uppercase mb-2 group-hover:text-[#DC2626] transition-colors leading-tight">
@@ -141,7 +134,6 @@ export default function SalesService() {
           </div>
         </motion.div>
 
-        {/* ==================== SERVICE SECTION ==================== */}
         <motion.div
           initial={{ opacity: 0, x: 32 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -172,9 +164,7 @@ export default function SalesService() {
             ))}
           </div>
 
-          {/* Glowing WhatsApp support card */}
           <div className="glass-card p-8 border-t-4 border-[#25D366] shadow-[0_0_30px_rgba(37,211,102,0.05)] hover:shadow-[0_0_40px_rgba(37,211,102,0.15)] transition-all duration-500 rounded-2xl bg-gradient-to-b from-[#111111] to-[#060606] relative overflow-hidden transform-gpu will-change-transform">
-            {/* WhatsApp Accent Glow */}
             <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-[#25D366]/5 blur-3xl pointer-events-none" />
 
             <div className="flex items-center gap-4 mb-4">

@@ -23,10 +23,9 @@ const SITE_NAME = "V1 Gaming Center";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-
-  /* ── Core ── */
   title: {
-    default: "V1 Gaming Center | #1 Gaming Cafe & Esports Lounge in Redhills Chennai",
+    default:
+      "V1 Gaming Center | #1 Gaming Cafe & Esports Lounge in Redhills Chennai",
     template: "%s | V1 Gaming Center Chennai Redhills",
   },
   description:
@@ -53,13 +52,11 @@ export const metadata: Metadata = {
     "OTT lounge Chennai",
     "private movie theater Redhills",
     "group celebration hall Redhills",
-    "esports tournaments Redhills"
+    "esports tournaments Redhills",
   ],
   authors: [{ name: "V1 Gaming Center", url: SITE_URL }],
   creator: "V1 Gaming Center",
   publisher: "V1 Gaming Center",
-
-  /* ── Canonical & Robots ── */
   alternates: {
     canonical: "/",
   },
@@ -74,14 +71,13 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-
-  /* ── Open Graph ── */
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "V1 Gaming Center | #1 Gaming Cafe & Esports Lounge in Redhills, Chennai",
+    title:
+      "V1 Gaming Center | #1 Gaming Cafe & Esports Lounge in Redhills, Chennai",
     description:
       "V1 Gaming Center — The absolute best gaming parlor & esports cafe in Redhills, Chennai. Experience PS5, VR, simulation racing, VIP lounge rooms, and celebrations spaces. Book now!",
     images: [
@@ -93,8 +89,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-
-  /* ── Twitter / X Card ── */
   twitter: {
     card: "summary_large_image",
     title: "V1 Gaming Center | #1 Gaming Center in Redhills Chennai",
@@ -104,19 +98,13 @@ export const metadata: Metadata = {
     creator: "@V1GamingCenter",
     site: "@V1GamingCenter",
   },
-
-  /* ── App / PWA ── */
   applicationName: SITE_NAME,
   category: "Entertainment",
-
-  /* ── Verification (add your codes here) ── */
   verification: {
     google: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE",
-    // bing: "YOUR_BING_VERIFICATION_CODE",
   },
 };
 
-/* ── JSON-LD Structured Data: LocalBusiness ── */
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "EntertainmentBusiness"],
@@ -144,7 +132,13 @@ const localBusinessSchema = {
     {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
-        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
       ],
       opens: "10:00",
       closes: "23:00",
@@ -156,10 +150,26 @@ const localBusinessSchema = {
     { "@type": "LocationFeatureSpecification", name: "PS5 Zone", value: true },
     { "@type": "LocationFeatureSpecification", name: "PS4 Zone", value: true },
     { "@type": "LocationFeatureSpecification", name: "VR Zone", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Simulation Zone", value: true },
-    { "@type": "LocationFeatureSpecification", name: "VIP Lounge", value: true },
-    { "@type": "LocationFeatureSpecification", name: "High-Speed WiFi", value: true },
-    { "@type": "LocationFeatureSpecification", name: "Online Booking", value: true },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Simulation Zone",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "VIP Lounge",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "High-Speed WiFi",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Online Booking",
+      value: true,
+    },
   ],
   sameAs: [
     "https://www.instagram.com/v1gamingcenter",
@@ -174,56 +184,55 @@ const localBusinessSchema = {
     "Esports Tournament hosting",
     "VIP celebrations party room",
     "Joystick analogue drift repair",
-    "PlayStation console diagnostic servicing"
+    "PlayStation console diagnostic servicing",
   ],
   areaServed: [
-    { "@type": "AdministrativeArea", "name": "Redhills" },
-    { "@type": "AdministrativeArea", "name": "Kalpalayam" },
-    { "@type": "AdministrativeArea", "name": "Kolathur" },
-    { "@type": "AdministrativeArea", "name": "Puzhal" },
-    { "@type": "AdministrativeArea", "name": "Madhavaram" },
-    { "@type": "AdministrativeArea", "name": "Chennai" }
-  ]
+    { "@type": "AdministrativeArea", name: "Redhills" },
+    { "@type": "AdministrativeArea", name: "Kalpalayam" },
+    { "@type": "AdministrativeArea", name: "Kolathur" },
+    { "@type": "AdministrativeArea", name: "Puzhal" },
+    { "@type": "AdministrativeArea", name: "Madhavaram" },
+    { "@type": "AdministrativeArea", name: "Chennai" },
+  ],
 };
 
-/* ── JSON-LD Structured Data: FAQ Page (AEO Booster) ── */
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
+  mainEntity: [
     {
       "@type": "Question",
-      "name": "What is the best premium gaming center and esports cafe in Redhills, Chennai?",
-      "acceptedAnswer": {
+      name: "What is the best premium gaming center and esports cafe in Redhills, Chennai?",
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": "V1 Gaming Center is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, and private VIP celebration lounges."
-      }
+        text: "V1 Gaming Center is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, and private VIP celebration lounges.",
+      },
     },
     {
       "@type": "Question",
-      "name": "How can I book a gaming slot online at V1 Gaming Center Chennai?",
-      "acceptedAnswer": {
+      name: "How can I book a gaming slot online at V1 Gaming Center Chennai?",
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": "You can instantly reserve a station at V1 Gaming Center by visiting their online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly."
-      }
+        text: "You can instantly reserve a station at V1 Gaming Center by visiting their online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
+      },
     },
     {
       "@type": "Question",
-      "name": "Does V1 Gaming Center offer PlayStation controller and console repair in Chennai?",
-      "acceptedAnswer": {
+      name: "Does V1 Gaming Center offer PlayStation controller and console repair in Chennai?",
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": "Yes, V1 Gaming Center operates a professional console sales and repair shop in Chennai. We provide rapid diagnostic services, deep system cleaning, thermal paste replacements, and expert joystick analog stick drift repair for PS5 DualSense and PS4 DualShock controllers."
-      }
+        text: "Yes, V1 Gaming Center operates a professional console sales and repair shop in Chennai. We provide rapid diagnostic services, deep system cleaning, thermal paste replacements, and expert joystick analog stick drift repair for PS5 DualSense and PS4 DualShock controllers.",
+      },
     },
     {
       "@type": "Question",
-      "name": "Can I book a private VIP lounge for birthday parties or sports screenings at V1 Gaming Center?",
-      "acceptedAnswer": {
+      name: "Can I book a private VIP lounge for birthday parties or sports screenings at V1 Gaming Center?",
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": "Yes! V1 Gaming Center offers an exclusive private VIP Lounge and Celebrations space equipped with an 85-inch 4K HDR display, surround sound, and premium recliners. It is ideal for hosting private gaming tournaments, birthday celebrations, and live OTT match screenings."
-      }
-    }
-  ]
+        text: "Yes! V1 Gaming Center offers an exclusive private VIP Lounge and Celebrations space equipped with an 85-inch 4K HDR display, surround sound, and premium recliners. It is ideal for hosting private gaming tournaments, birthday celebrations, and live OTT match screenings.",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -232,45 +241,47 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${inter.variable} antialiased dark scroll-smooth`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${spaceGrotesk.variable} ${inter.variable} antialiased dark scroll-smooth`}
+    >
       <head>
-        {/* Favicon */}
         <link rel="icon" href="/images/V1logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/images/V1logo.png" />
         <link rel="manifest" href="/site.webmanifest" />
 
-        {/* Theme color for browser UI */}
         <meta name="theme-color" content="#DC2626" />
         <meta name="msapplication-TileColor" content="#000000" />
 
-        {/* Geo tags for local SEO */}
         <meta name="geo.region" content="IN-TN" />
         <meta name="geo.placename" content="Kalpalayam, Chennai" />
         <meta name="geo.position" content="13.1437;80.2459" />
         <meta name="ICBM" content="13.1437, 80.2459" />
 
-        {/* JSON-LD Structured Data */}
         <Script
           id="local-business-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
         />
         <Script
           id="faq-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
-        {/* Lottie Web Player Script */}
         <Script
           src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"
           strategy="beforeInteractive"
         />
       </head>
-      <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#000000] text-gray-200 font-sans">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[#000000] text-gray-200 font-sans"
+      >
         <Header />
-        <div className="flex-1">
-          {children}
-        </div>
+        <div className="flex-1">{children}</div>
         <Footer />
         <FAB />
       </body>
