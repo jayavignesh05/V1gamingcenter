@@ -12,7 +12,7 @@ import FinalCta from "../components/home/FinalCta";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative selection:bg-[#DC2626]/30">
+    <main className="min-h-screen relative overflow-x-hidden selection:bg-[#DC2626]/30">
       <Hero />
       <Features />
       <Services />

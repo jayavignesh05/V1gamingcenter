@@ -6,7 +6,7 @@ import { easeCustom } from "./transitions";
 
 export default function VipLoungeTeaser() {
   return (
-    <section className="relative z-10 py-24 bg-[#111111] border-t border-white/5">
+    <section className="relative z-10 py-24 bg-[#111111] border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-12">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
