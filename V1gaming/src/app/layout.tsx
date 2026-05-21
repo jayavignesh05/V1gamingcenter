@@ -205,7 +205,7 @@ const faqSchema = {
       name: "What is the best premium gaming center and esports cafe in Redhills, Chennai?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "V1 Gaming Center is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, and private VIP celebration lounges.",
+        text: "V1 Gaming Center is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 & PS4 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, cafe, and private VIP celebration lounges.",
       },
     },
     {
@@ -213,7 +213,7 @@ const faqSchema = {
       name: "How can I book a gaming slot online at V1 Gaming Center Chennai?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You can instantly reserve a station at V1 Gaming Center by visiting their online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
+        text: "You can instantly reserve a station at V1 Gaming Center by visiting our online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, PS4, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
       },
     },
     {
@@ -226,10 +226,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Can I book a private VIP lounge for birthday parties or sports screenings at V1 Gaming Center?",
+      name: "Can I book a private VIP lounge for parties or sports screenings at V1 Gaming Center?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes! V1 Gaming Center offers an exclusive private VIP Lounge and Celebrations space equipped with an 85-inch 4K HDR display, surround sound, and premium recliners. It is ideal for hosting private gaming tournaments, birthday celebrations, and live OTT match screenings.",
+        text: "Yes! V1 Gaming Center offers an exclusive private VIP Lounge and Celebrations space equipped with a Majestic high-definition projection, surround sound, and luxuriously upholstered couches. It is ideal for hosting private gaming experiences, birthday, anniversary parties, get together, and live OTT, match screenings.",
       },
     },
   ],

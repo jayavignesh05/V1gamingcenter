@@ -21,7 +21,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: 1,
     title: "V1 VIP Lounge Suite",
-    description: "Premium room with an 85\" 4K screen, Dolby Atmos, and electric leather recliners.",
+    description: "Premium room with Majestic high-definition projection, Dolby Atmos, and luxuriously upholstered couches.",
     image: "/images/viplounge.jpg",
     category: "VIP Lounge & Events",
     className: "col-span-1 md:col-span-2 md:row-span-2 min-h-[300px] md:min-h-[480px]",

@@ -41,8 +41,9 @@ export default function Header() {
               priority
             />
             <span className="font-heading font-black text-lg sm:text-xl tracking-wider text-white uppercase leading-none">
-              V<span className="text-[#DC2626]">1</span>
-              <span className="">gaming</span>
+              <span className="text-white">V</span>
+              <span className="text-[#DC2626]">1</span>
+              <span className="text-white">gaming</span>
               <span className="text-[#DC2626]">cafe</span>
             </span>
           </Link>

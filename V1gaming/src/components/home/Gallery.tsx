@@ -20,7 +20,7 @@ const galleryPreviewItems: GalleryItem[] = [
   {
     id: 1,
     title: "V1 VIP Lounge",
-    subtitle: "Premium Suite with 85\" Screen & Plush Seats",
+    subtitle: "Premium Suite with Majestic High-Definition Projection & Luxuriously Upholstered Couches",
     image: "/images/viplounge.jpg",
     className: "col-span-1 md:col-span-2 md:row-span-2 min-h-[300px] md:min-h-[480px]",
     tag: "VIP Lounge",

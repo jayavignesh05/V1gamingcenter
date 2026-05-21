@@ -19,10 +19,10 @@ const DEFAULT_SLOTS = [
 
 /** Stations per zone — names shown to user */
 const ZONE_STATIONS: Record<string, string[]> = {
-  PS5: ["Station 1", "Station 2", "Station 3"],
-  PS4: ["Station 1", "Station 2", "Station 3", "Station 4"],
-  Simulation: ["Station 1", "Station 2"],
-  VR: ["Station 1", "Station 2", "Station 3"],
+  PS5: ["Station 1", "Station 2"],
+  PS4: ["Station 1", "Station 2", "Station 3"],
+  Simulation: ["Station 1"],
+  VR: ["Station 1", "Station 2"],
   "Private Lounge": ["Station 1"],
   "Celebrations Lounge": ["Station 1"],
   "OTT Lounge": ["Station 1"],
@@ -52,7 +52,9 @@ export default function Reservation() {
   useEffect(() => {
     const zone = searchParams.get("zone");
     const validTabs = ["PS5", "PS4", "Simulation", "VR", "Private Lounge", "Celebrations Lounge", "OTT Lounge"];
-    if (zone && validTabs.includes(zone)) {
+    if (zone === "Pvt Lounge") {
+      setActiveTab("Private Lounge");
+    } else if (zone && validTabs.includes(zone)) {
       setActiveTab(zone as any);
     }
   }, [searchParams]);
@@ -177,8 +179,8 @@ export default function Reservation() {
       if (numPlayers === 1) {
         return 149 + (numHours - 1) * 150;
       } else {
-        // 4-player rate: ₹100/player/hr
-        return numPlayers * (100 * numHours);
+        // 4-player rate: ₹120/player/hr
+        return numPlayers * (120 * numHours);
       }
     } else if (type === "Private Lounge") {
       if (numPlayers === 1) {
@@ -351,7 +353,16 @@ export default function Reservation() {
   // Compute current station's slots dynamically from allBookings
   const currentSlots: Slot[] = DEFAULT_SLOTS.map(time => {
     if (isPastSlot(selectedDate, time)) return { time, status: "past" };
-    const isBooked = allBookings[activeTab]?.[selectedStation]?.has(time) ?? false;
+    
+    let isBooked = false;
+    if (["Private Lounge", "Celebrations Lounge", "OTT Lounge"].includes(activeTab)) {
+      isBooked = (allBookings["Private Lounge"]?.["Station 1"]?.has(time) ?? false) ||
+                 (allBookings["Celebrations Lounge"]?.["Station 1"]?.has(time) ?? false) ||
+                 (allBookings["OTT Lounge"]?.["Station 1"]?.has(time) ?? false);
+    } else {
+      isBooked = allBookings[activeTab]?.[selectedStation]?.has(time) ?? false;
+    }
+
     return { time, status: isBooked ? "busy" : "available" };
   });
 
@@ -397,18 +408,21 @@ export default function Reservation() {
 
         {/* Tabs - Sleek horizontal scroll on mobile, wrap grid on desktop */}
         <div className="flex flex-nowrap overflow-x-auto gap-2 mb-8 pb-3 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
-          {["PS5", "PS4", "Simulation", "VR", "Private Lounge", "Celebrations Lounge", "OTT Lounge"].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab as any)}
-              className={`px-6 py-3 font-heading font-bold uppercase text-sm rounded-xl transition-all flex-shrink-0 snap-align-start ${activeTab === tab
-                ? "bg-[#DC2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]"
-                : "bg-[#111111] border border-white/5 text-gray-400 hover:text-white hover:border-[#DC2626]/50"
-                }`}
-            >
-              {tab} Zone
-            </button>
-          ))}
+          {["PS5", "PS4", "Simulation", "VR", "Private Lounge", "Celebrations Lounge", "OTT Lounge"].map((tab) => {
+            const tabName = tab === "Private Lounge" ? "Private Lounge Zone - PS5 PlayStation" : `${tab} Zone`;
+            return (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab as any)}
+                className={`px-6 py-3 font-heading font-bold uppercase text-sm rounded-xl transition-all flex-shrink-0 snap-align-start ${activeTab === tab
+                  ? "bg-[#DC2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]"
+                  : "bg-[#111111] border border-white/5 text-gray-400 hover:text-white hover:border-[#DC2626]/50"
+                  }`}
+              >
+                {tabName}
+              </button>
+            );
+          })}
         </div>
 
         {/* ── Station Picker ── */}
@@ -416,9 +430,15 @@ export default function Reservation() {
           <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">Select Station</p>
           <div className="flex flex-wrap gap-2">
             {(ZONE_STATIONS[activeTab] ?? []).map(station => {
-              const allSlotsBooked = DEFAULT_SLOTS.every(
-                t => isPastSlot(selectedDate, t) || (allBookings[activeTab]?.[station]?.has(t) ?? false)
-              );
+              const allSlotsBooked = DEFAULT_SLOTS.every(t => {
+                if (isPastSlot(selectedDate, t)) return true;
+                if (["Private Lounge", "Celebrations Lounge", "OTT Lounge"].includes(activeTab)) {
+                  return (allBookings["Private Lounge"]?.["Station 1"]?.has(t) ?? false) ||
+                         (allBookings["Celebrations Lounge"]?.["Station 1"]?.has(t) ?? false) ||
+                         (allBookings["OTT Lounge"]?.["Station 1"]?.has(t) ?? false);
+                }
+                return allBookings[activeTab]?.[station]?.has(t) ?? false;
+              });
               const isActiveStation = selectedStation === station;
               return (
                 <button
@@ -554,7 +574,9 @@ export default function Reservation() {
               <div className="space-y-4">
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-gray-400 font-medium">Zone</span>
-                  <span className="text-white font-bold">{activeTab} Zone</span>
+                  <span className="text-white font-bold">
+                    {activeTab === "Private Lounge" ? "Private Lounge Zone - PS5 PlayStation" : `${activeTab} Zone`}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-gray-400 font-medium">Station</span>
@@ -705,7 +727,9 @@ export default function Reservation() {
                     </div>
                     <div className="flex justify-between items-center py-1.5 border-b border-white/5">
                       <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Gaming Zone</span>
-                      <span className="text-white font-bold">{activeTab} Zone</span>
+                      <span className="text-white font-bold">
+                        {activeTab === "Private Lounge" ? "Private Lounge Zone - PS5 PlayStation" : `${activeTab} Zone`}
+                      </span>
                     </div>
                     <div className="flex justify-between items-center py-1.5 border-b border-white/5">
                       <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Gaming Station</span>

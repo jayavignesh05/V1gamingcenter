@@ -8,7 +8,9 @@ export default function Footer() {
     { name: "Gaming Zones", path: "/zones" },
     { name: "VIP Lounge", path: "/lounge" },
     { name: "Cafe", path: "/cafe" },
+    { name: "Gallery", path: "/gallery" },
     { name: "Sales & Service", path: "/sales-service" },
+    { name: "Feedback", path: "https://maps.app.goo.gl/EMnAZ5Kd7Yp7dCUr8" },
   ];
 
   return (
@@ -24,13 +26,14 @@ export default function Footer() {
                 className="h-12 w-12 object-contain flex-shrink-0"
               />
               <span className="font-heading font-black text-xl tracking-wider text-white uppercase leading-none">
-                V<span className="text-[#DC2626]">1</span>
-                <span className="">gaming</span>
+                <span className="text-white">V</span>
+                <span className="text-[#DC2626]">1</span>
+                <span className="text-white">gaming</span>
                 <span className="text-[#DC2626]">cafe</span>
               </span>
             </Link>
             <p className="text-gray-400 text-sm font-medium mb-6">
-              The ultimate premium esports lounge and gaming center in Chennai.
+              Chennai&apos;s Premier Destination for Esports Excellence.
             </p>
             <div className="flex items-center gap-4">
               <a href="https://www.instagram.com/v1gamingcafe/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#000000] flex items-center justify-center text-gray-400 hover:text-[#DC2626] hover:shadow-[0_0_15px_rgba(220,38,38,0.3)] transition-all">
@@ -47,9 +50,20 @@ export default function Footer() {
             <ul className="space-y-3">
               {links.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.path} className="text-gray-400 hover:text-[#DC2626] text-sm font-medium transition-colors">
-                    {link.name}
-                  </Link>
+                  {link.path.startsWith("http") ? (
+                    <a
+                      href={link.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-400 hover:text-[#DC2626] text-sm font-medium transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link href={link.path} className="text-gray-400 hover:text-[#DC2626] text-sm font-medium transition-colors">
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -91,12 +91,17 @@ export async function POST(request: Request) {
     }
 
     // Check if any of the selected slots are already taken for THIS specific station
+    let checkConsoleIds = [console_id];
+    if (["Private Lounge", "Celebrations Lounge", "OTT Lounge"].includes(console_id)) {
+       checkConsoleIds = ["Private Lounge", "Celebrations Lounge", "OTT Lounge"];
+    }
+
     const [existingRows] = await pool.query<RowDataPacket[]>(
       `SELECT time_slot, COUNT(*) as cnt
        FROM reservations
-       WHERE booking_date = ? AND console_id = ? AND station_id = ? AND time_slot IN (?)
+       WHERE booking_date = ? AND console_id IN (?) AND station_id = ? AND time_slot IN (?)
        GROUP BY time_slot`,
-      [booking_date, console_id, station_id, time_slots]
+      [booking_date, checkConsoleIds, station_id, time_slots]
     );
 
     const fullyBooked = existingRows.map((r) => r.time_slot);

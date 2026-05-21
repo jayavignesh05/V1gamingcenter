@@ -45,7 +45,7 @@ export default function GamingZonesClient() {
       period: "hour",
       image: "/images/ps4_new.jpg",
       description:
-        "Budget-friendly classic multiplayer gaming. Special team rate of ₹100/hr for 4+ players.",
+        "Budget-friendly classic multiplayer gaming. Special team rate of ₹120/hr for 4+ players.",
       specs: [
         "PlayStation 4 Pro Console",
         "55-inch HDR Gaming Displays",
@@ -74,8 +74,8 @@ export default function GamingZonesClient() {
       specs: [
         "Fanatec Direct Drive Steering Wheels",
         "Next Level Racing Motion Simulator Seats",
-        "49-inch Curved Ultra-wide Monitors",
-        "Thrustmaster Pro Flight Yoke Systems",
+        "Premium high-definition visual experience",
+        "Car simulation captions",
       ],
       icon: <Car className="w-5 h-5" />,
       color: "#FFB000",
@@ -97,9 +97,7 @@ export default function GamingZonesClient() {
       description:
         "Step into another dimension with full-motion 3D virtual reality setups.",
       specs: [
-        "Meta Quest 3 & PlayStation VR2 Headsets",
-        "Kat VR Omnidirectional Treadmills",
-        "Haptic Feedback Chest Vests",
+        "Meta Quest 2 & 3",
         "Curated Library of Multiplayer VR Games",
       ],
       icon: <Glasses className="w-5 h-5" />,
@@ -108,7 +106,7 @@ export default function GamingZonesClient() {
         "hover:shadow-[0_0_35px_rgba(157,0,255,0.3)] hover:border-[#9D00FF]/50",
       btnClass:
         "bg-[#9D00FF] hover:bg-[#9D00FF]/90 text-white shadow-[0_0_20px_rgba(157,0,255,0.4)] hover:shadow-[0_0_30px_rgba(157,0,255,0.6)]",
-      badges: ["Meta Quest 3", "Kat VR Treadmill", "Full Haptics"],
+      badges: ["Meta Quest 2", "Meta Quest 3"],
       accentColor: "from-[#9D00FF]/20 via-transparent to-transparent",
       badgeColor: "border-[#9D00FF]/30 text-[#B84DFF] bg-[#9D00FF]/10",
       iconBg: "bg-[#9D00FF]/10 border-[#9D00FF]/30 text-[#B84DFF]",

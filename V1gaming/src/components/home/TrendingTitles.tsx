@@ -12,6 +12,9 @@ export default function TrendingTitles() {
     { name: "GTA V", img: "/images/GTA5.webp" },
     { name: "Mortal Kombat 1", img: "/images/motralkombat.webp" },
     { name: "Call of Duty", img: "/images/callofduty.webp" },
+    { name: "Beat Saber", img: "/images/beatsaber.png" },
+    { name: "Gran Turismo", img: "/images/granturismo.jpg" },
+    { name: "Fortnite", img: "/images/Fortnite.jpg" },
   ];
 
   return (
@@ -46,7 +49,7 @@ export default function TrendingTitles() {
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 gap-4">
           {games.map((game, idx) => (
             <motion.div
               key={idx}

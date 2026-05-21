@@ -6,8 +6,8 @@ import Link from "next/link";
 
 export default function LoungeClient() {
   const features = [
-    { icon: <Crown className="w-6 h-6 text-[#FF006E]" />, text: "Plush Leather Recliners" },
-    { icon: <MonitorPlay className="w-6 h-6 text-[#FF006E]" />, text: "85-inch 4K HDR Displays" },
+    { icon: <Crown className="w-6 h-6 text-[#FF006E]" />, text: "Luxuriously upholstered couches" },
+    { icon: <MonitorPlay className="w-6 h-6 text-[#FF006E]" />, text: "Majestic high-definition projection" },
     { icon: <Volume2 className="w-6 h-6 text-[#FF006E]" />, text: "Immersive Surround Sound" },
     { icon: <Users className="w-6 h-6 text-[#FF006E]" />, text: "Private Atmosphere" },
     { icon: <GlassWater className="w-6 h-6 text-[#FF006E]" />, text: "Dedicated Snack Service" },

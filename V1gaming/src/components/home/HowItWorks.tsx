@@ -9,7 +9,7 @@ export default function HowItWorks() {
       icon: <CalendarCheck className="w-8 h-8 text-[#DC2626]" />,
       step: "01",
       title: "Pick a Date & Zone",
-      desc: "Choose your preferred date and gaming zone — PS5, Simulation, VR, or VIP Lounge.",
+      desc: "Choose your preferred date and gaming zone — PS5, PS4, Simulation, VR, or VIP Lounge.",
     },
     {
       icon: <Clock className="w-8 h-8 text-[#00D4FF]" />,

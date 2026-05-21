@@ -4,7 +4,7 @@ import LoungeClient from "./LoungeClient";
 export const metadata: Metadata = {
   title: "VIP Lounge & Private Gaming Rooms in Redhills, Chennai",
   description:
-    "Book V1 Gaming Center's private VIP lounge on Red Hills Road, Chennai. High-end PS5 zones, 85-inch 4K HDR displays, cozy recliners, and private party spaces in Redhills.",
+    "Book V1 Gaming Center's private VIP lounge on Red Hills Road, Chennai. High-end PS5 zones, Majestic high-definition projection, luxuriously upholstered couches, and private party spaces in Redhills.",
   keywords: [
     "VIP gaming lounge Redhills",
     "private gaming room Redhills",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "VIP Lounge & Private Rooms in Redhills | V1 Gaming Center",
     description:
-      "Private gaming experience with 85-inch 4K displays, recliners & surround sound. Perfect for celebrations & corporate events in Redhills, Chennai.",
+      "Private gaming experience with Majestic high-definition projection, luxuriously upholstered couches & surround sound. Perfect for celebrations & corporate events in Redhills, Chennai.",
     url: "https://www.v1gamingcafe.com/lounge",
   },
 };

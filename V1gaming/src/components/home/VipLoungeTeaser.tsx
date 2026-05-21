@@ -26,8 +26,8 @@ export default function VipLoungeTeaser() {
           </h2>
           <ul className="space-y-3 font-medium text-gray-300">
             {[
-              "Plush Leather Recliners",
-              "Massive 85-inch 4K HDR Displays",
+              "Luxuriously upholstered couches",
+              "Majestic high-definition projection",
               "Immersive Surround Sound",
               "Private Atmosphere & Custom Catering",
             ].map((item, i) => (
