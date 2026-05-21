@@ -39,7 +39,7 @@ export default function Hero() {
           className="mb-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#DC2626]/40 bg-[#DC2626]/10 text-[#DC2626] text-xs font-bold uppercase tracking-widest"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] animate-pulse" />
-          Chennai&apos;s #1 Esports Lounge
+          Chennai&apos;s #1 ultimate battleground for gamers.
         </motion.div>
 
         <motion.h1
@@ -56,7 +56,7 @@ export default function Hero() {
           {...fadeUp(0.45)}
           className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-medium tracking-wide"
         >
-          The Ultimate Premium Esports Lounge in Chennai.
+          Chennai&apos;s Premier Destination for Esports Excellence
         </motion.p>
         <motion.div {...fadeUp(0.6)}>
           <Link

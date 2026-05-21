@@ -38,7 +38,7 @@ export default function Services() {
       icon: <Crown className="w-8 h-8 text-[#FF006E]" />,
       image: "/images/viplounge.jpg",
       href: "/lounge",
-      desc: 'Private rooms, 85" displays',
+      desc: 'Elite cinematic projection',
       border:
         "hover:border-[#FF006E] hover:shadow-[0_0_20px_rgba(255,0,110,0.3)]",
     },
