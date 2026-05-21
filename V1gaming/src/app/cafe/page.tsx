@@ -24,5 +24,42 @@ export const metadata: Metadata = {
 };
 
 export default function CafePage() {
-  return <CafeClient />;
+  const menuSchema = {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "name": "V1 Power Station Menu",
+    "description": "Premium gaming snacks and beverages offered at V1 Gaming Center in Chennai.",
+    "hasMenuSection": [
+      {
+        "@type": "MenuSection",
+        "name": "French Fries"
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Nuggets & Momos"
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Sandwiches & Bread Omelette"
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Maggi & Noodles"
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Energy Drinks & Beverages"
+      }
+    ]
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema) }}
+      />
+      <CafeClient />
+    </>
+  );
 }

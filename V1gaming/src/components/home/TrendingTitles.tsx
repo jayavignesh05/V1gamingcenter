@@ -55,14 +55,16 @@ export default function TrendingTitles() {
               key={idx}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "50px" }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10"
+              className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 transform-gpu"
             >
               <img
                 src={game.img}
                 alt={game.name}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-60 group-hover:opacity-100"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-60 group-hover:opacity-100 will-change-transform"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
               <div className="absolute bottom-4 left-4 right-4 text-center">

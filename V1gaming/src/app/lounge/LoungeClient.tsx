@@ -98,7 +98,11 @@ export default function LoungeClient() {
             >
               <h2 className="text-2xl font-heading font-black text-white uppercase mb-2">Celebrations Lounge (Game + OTT)</h2>
               <div className="text-4xl font-heading font-black text-[#9D00FF] mb-1 drop-shadow-[0_0_15px_rgba(157,0,255,0.4)]">₹3,000<span className="text-lg text-gray-500">/hr</span></div>
-              <p className="text-gray-400 font-medium uppercase tracking-widest text-xs mb-6">+ ₹2,000 Add-on Hrs (Up to 12 Person)</p>
+              <p className="text-gray-400 font-medium uppercase tracking-widest text-xs mb-4">+ ₹2,000 Add-on Hrs (Up to 12 Person)</p>
+              <div className="text-gray-300 text-xs mb-6 space-y-2 font-medium leading-relaxed">
+                <p>Mark every milestone with grandeur: exclusive arena celebrations and a premium cake included.</p>
+                <p>Exclusive private parties with OTT streaming and gourmet finger-food delights.</p>
+              </div>
               <Link href="/booking?zone=Celebrations%20Lounge" className="w-full py-3 bg-[#9D00FF] hover:bg-[#9D00FF]/90 text-white font-heading font-bold uppercase tracking-widest text-sm rounded-xl transition-all shadow-[0_0_20px_rgba(157,0,255,0.4)] hover:shadow-[0_0_30px_rgba(157,0,255,0.6)]">
                 Reserve Celebrations Lounge
               </Link>
@@ -149,7 +153,9 @@ export default function LoungeClient() {
                 <img
                   src={opt.image}
                   alt={opt.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out z-0"
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out z-0 will-change-transform"
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/65 to-transparent z-10"></div>

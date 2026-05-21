@@ -13,7 +13,7 @@ import {
 
 interface MenuItem {
   name: string;
-  category: "drinks" | "burgers" | "snacks" | "desserts";
+  category: string;
   isVeg: boolean;
   price: number;
   description: string;
@@ -27,191 +27,71 @@ export default function CafeClient() {
 
   const categories = [
     { id: "all", name: "All Items", icon: <UtensilsCrossed className="w-4 h-4" /> },
-    { id: "drinks", name: "Beverages & Energy", icon: <Coffee className="w-4 h-4" /> },
-    { id: "burgers", name: "Burgers & Sandwiches", icon: <Pizza className="w-4 h-4" /> },
-    { id: "snacks", name: "Quick Bites", icon: <Flame className="w-4 h-4" /> },
-    { id: "desserts", name: "Desserts & Sweets", icon: <Sparkles className="w-4 h-4" /> },
+    { id: "fries", name: "French Fries", icon: <Flame className="w-4 h-4" /> },
+    { id: "nuggets", name: "Nuggets", icon: <Flame className="w-4 h-4" /> },
+    { id: "momos", name: "Momos", icon: <UtensilsCrossed className="w-4 h-4" /> },
+    { id: "seafood", name: "Seafood", icon: <UtensilsCrossed className="w-4 h-4" /> },
+    { id: "sandwich", name: "Sandwich", icon: <Pizza className="w-4 h-4" /> },
+    { id: "omelette", name: "Bread Omelette", icon: <Pizza className="w-4 h-4" /> },
+    { id: "popcorn", name: "Pop Corn", icon: <Sparkles className="w-4 h-4" /> },
+    { id: "maggi", name: "Maggi", icon: <Flame className="w-4 h-4" /> },
+    { id: "beverages", name: "Beverages", icon: <Coffee className="w-4 h-4" /> },
   ];
 
   const menuItems: MenuItem[] = [
+    // French Fries
+    { name: "Plain Fries", category: "fries", isVeg: true, price: 80, description: "Crispy golden plain french fries.", tags: ["Classic"], image: "/images/cafe/french_fries.png" },
+    { name: "Masala Fries", category: "fries", isVeg: true, price: 90, description: "Fries tossed in spicy Indian masala.", tags: ["Spicy"], image: "/images/cafe/french_fries.png" },
+    { name: "Cheese Fries", category: "fries", isVeg: true, price: 100, description: "Loaded with melted cheese.", tags: ["Cheesy"], image: "/images/cafe/french_fries.png" },
+    { name: "Special Spicy Fries", category: "fries", isVeg: true, price: 110, description: "Extra hot and spicy signature fries.", tags: ["Extra Spicy"], image: "/images/cafe/french_fries.png" },
+
+    // Nuggets
+    { name: "Chicken Nuggets", category: "nuggets", isVeg: false, price: 120, description: "Classic golden fried chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/nuggets.png" },
+    { name: "Potato Nuggets", category: "nuggets", isVeg: true, price: 100, description: "Crispy potato bites.", tags: ["Veg"], image: "/images/cafe/nuggets.png" },
+    { name: "Pop Corn Chicken", category: "nuggets", isVeg: false, price: 130, description: "Bite-sized crunchy chicken popcorn.", tags: ["Non-Veg"], image: "/images/cafe/nuggets.png" },
+    { name: "Mini Chicken Nuggets", category: "nuggets", isVeg: false, price: 110, description: "Small, bite-sized chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/nuggets.png" },
+
+    // Momos
+    { name: "Chicken Momo", category: "momos", isVeg: false, price: 110, description: "Steamed dumplings stuffed with juicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/momos.png" },
+    { name: "Veg Momo", category: "momos", isVeg: true, price: 90, description: "Steamed dumplings with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/momos.png" },
+
+    // Seafood
+    { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/nuggets.png" },
+    { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/nuggets.png" },
+
+    // Sandwich
+    { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
+    { name: "Chicken Sandwich", category: "sandwich", isVeg: false, price: 110, description: "Grilled chicken filling. With or without toast.", tags: ["Non-Veg"], image: "/images/cafe/sandwich.png" },
+    { name: "Chilli Cheese Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy chilli and melted cheese.", tags: ["Spicy", "Cheesy"], image: "/images/cafe/sandwich.png" },
+    { name: "Paneer Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy paneer tikka filling.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
+    { name: "Corn Sandwich", category: "sandwich", isVeg: true, price: 90, description: "Sweet corn and cheese filling.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
+
+    // Bread Omelette
+    { name: "Plain Bread Omelette", category: "omelette", isVeg: false, price: 50, description: "Classic street-style bread omelette.", tags: ["Egg"], image: "/images/cafe/sandwich.png" },
+    { name: "Mayo Bread Omelette", category: "omelette", isVeg: false, price: 60, description: "Omelette loaded with creamy mayo.", tags: ["Egg"], image: "/images/cafe/sandwich.png" },
+    { name: "Cheese Bread Omelette", category: "omelette", isVeg: false, price: 70, description: "Omelette with gooey melted cheese.", tags: ["Cheesy"], image: "/images/cafe/sandwich.png" },
+    { name: "Stuffed Chicken Omelette", category: "omelette", isVeg: false, price: 90, description: "Omelette stuffed with spicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/sandwich.png" },
+    { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/sandwich.png" },
+
+    // Pop Corn
+    { name: "Regular Pop Corn", category: "popcorn", isVeg: true, price: 60, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/french_fries.png" },
+    { name: "Large Pop Corn", category: "popcorn", isVeg: true, price: 90, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/french_fries.png" },
+
+    // Maggi
+    { name: "Plain Maggi", category: "maggi", isVeg: true, price: 50, description: "Classic hot masala noodles.", tags: ["Veg"], image: "/images/cafe/maggi.png" },
+    { name: "Veg Maggi", category: "maggi", isVeg: true, price: 60, description: "Noodles cooked with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/maggi.png" },
+    { name: "Chicken Maggi", category: "maggi", isVeg: false, price: 80, description: "Noodles with spicy chicken chunks.", tags: ["Non-Veg"], image: "/images/cafe/maggi.png" },
+    { name: "Loaded Maggi", category: "maggi", isVeg: true, price: 90, description: "Add-ons: Paneer, Corn, and Cheese.", tags: ["Veg"], image: "/images/cafe/maggi.png" },
+
     // Beverages
-    {
-      name: "Red Bull Energy",
-      category: "drinks",
-      isVeg: true,
-      price: 110,
-      description: "250ml ice-cold can to keep you focused and hydrated during intense clutch moments.",
-      tags: ["Energy Boost", "Chilled"],
-      image: "/images/cafe/iced_coffee.png",
-    },
-    {
-      name: "Monster Energy",
-      category: "drinks",
-      isVeg: true,
-      price: 110,
-      description: "350ml legendary energy fuel for marathon gaming sessions and overnight raids.",
-      tags: ["Max Energy", "Chilled"],
-      image: "/images/cafe/iced_coffee.png",
-    },
-    {
-      name: "Iced Caramel Macchiato",
-      category: "drinks",
-      isVeg: true,
-      price: 120,
-      description: "Freshly brewed espresso over ice, cold milk, and premium sweet caramel syrup.",
-      tags: ["House Special", "Chilled"],
-      image: "/images/cafe/iced_coffee.png",
-    },
-    {
-      name: "Cold Coffee Classic",
-      category: "drinks",
-      isVeg: true,
-      price: 95,
-      description: "Rich blended double-shot espresso with creamy chilled milk and vanilla notes.",
-      tags: ["Popular", "Chilled"],
-      image: "/images/cafe/iced_coffee.png",
-    },
-    {
-      name: "Premium Hot Chocolate",
-      category: "drinks",
-      isVeg: true,
-      price: 80,
-      description: "Warm, rich melted cocoa milk topped with chocolate shavings.",
-      tags: ["Hot", "Sweet"],
-      image: "/images/cafe/iced_coffee.png",
-    },
-    {
-      name: "Mint Mojito",
-      category: "drinks",
-      isVeg: true,
-      price: 90,
-      description: "Refreshing zesty blend of fresh mint leaves, lime juice, brown sugar, and sparkling soda.",
-      tags: ["Refreshing", "Fizzy"],
-      image: "/images/cafe/iced_coffee.png",
-    },
-    {
-      name: "Masala Chai",
-      category: "drinks",
-      isVeg: true,
-      price: 40,
-      description: "Freshly brewed traditional Indian tea infused with cardamom, ginger, and milk.",
-      tags: ["Hot", "Traditional"],
-      image: "/images/cafe/iced_coffee.png",
-    },
-
-    // Burgers & Sandwiches
-    {
-      name: "Spicy Chicken Burger",
-      category: "burgers",
-      isVeg: false,
-      price: 149,
-      description: "Juicy, crispy fried chicken breast fillet layered with spicy tandoori mayo, lettuce, and cheese.",
-      tags: ["Spicy", "Mains", "Best Seller"],
-      image: "/images/cafe/spicy_burger.png",
-    },
-    {
-      name: "Classic Cheese Burger",
-      category: "burgers",
-      isVeg: true,
-      price: 129,
-      description: "Seasoned potato and herb patty with crunchy onion rings, sweet pickles, and double melted cheddar.",
-      tags: ["Cheesy", "Mains"],
-      image: "/images/cafe/spicy_burger.png",
-    },
-    {
-      name: "Paneer Tikka Sandwich",
-      category: "burgers",
-      isVeg: true,
-      price: 119,
-      description: "Grilled sandwich stuffed with spicy paneer tikka, capsicum, onions, and sweet-sour mint chutney.",
-      tags: ["Spicy", "Grilled"],
-      image: "/images/cafe/spicy_burger.png",
-    },
-    {
-      name: "Classic Chicken Club Sandwich",
-      category: "burgers",
-      isVeg: false,
-      price: 159,
-      description: "Triple-decker bread loaded with seasoned grilled chicken, boiled egg slices, fresh veggies, and cheese.",
-      tags: ["Mains", "Heavy Meal"],
-      image: "/images/cafe/spicy_burger.png",
-    },
-    {
-      name: "Veg Club Sandwich",
-      category: "burgers",
-      isVeg: true,
-      price: 139,
-      description: "Hearty triple-decker packed with crisp cucumbers, tomatoes, bell peppers, cheese slices, and herb spread.",
-      tags: ["Veggies", "Grilled"],
-      image: "/images/cafe/spicy_burger.png",
-    },
-
-    // Snacks & Quick Bites
-    {
-      name: "Peri Peri French Fries",
-      category: "snacks",
-      isVeg: true,
-      price: 99,
-      description: "Golden crispy skin-on fries tossed in hot & spicy African peri peri seasoning, served with dip.",
-      tags: ["Spicy", "Quick Snack"],
-      image: "/images/cafe/peri_peri_fries.png",
-    },
-    {
-      name: "Crispy Chicken Nuggets (8 Pcs)",
-      category: "snacks",
-      isVeg: false,
-      price: 129,
-      description: "Bite-sized breaded chicken nuggets fried golden brown and served with garlic mayonnaise.",
-      tags: ["Crispy", "Shareable"],
-      image: "/images/cafe/peri_peri_fries.png",
-    },
-    {
-      name: "Cheese Garlic Bread (4 Pcs)",
-      category: "snacks",
-      isVeg: true,
-      price: 99,
-      description: "Thick-cut French bread toasted with herb garlic butter and loaded with gooey melted mozzarella.",
-      tags: ["Cheesy", "Baked"],
-      image: "/images/cafe/peri_peri_fries.png",
-    },
-    {
-      name: "Veg Masala Maggi (Gaming Special)",
-      category: "snacks",
-      isVeg: true,
-      price: 60,
-      description: "The gamer's classic! Comforting instant noodles cooked with special spices and mixed vegetables.",
-      tags: ["Noodles", "Hot"],
-      image: "/images/cafe/peri_peri_fries.png",
-    },
-    {
-      name: "Spicy Chicken Maggi",
-      category: "snacks",
-      isVeg: false,
-      price: 80,
-      description: "Classic masala noodles tossed with shredded spicy chicken, scrambled egg, and roasted spices.",
-      tags: ["Noodles", "Spicy", "Popular"],
-      image: "/images/cafe/peri_peri_fries.png",
-    },
-
-    // Desserts
-    {
-      name: "Sizzling Brownie with Ice Cream",
-      category: "desserts",
-      isVeg: true,
-      price: 120,
-      description: "Fudgy warm chocolate brownie served on a hot iron plate, topped with vanilla ice cream and hot fudge syrup.",
-      tags: ["Indulgent", "Chocolate"],
-      image: "/images/cafe/nutella_waffle.png",
-    },
-    {
-      name: "Nutella Waffles",
-      category: "desserts",
-      isVeg: true,
-      price: 110,
-      description: "Freshly baked waffle, crispy on the outside, soft inside, generously smothered with rich Nutella.",
-      tags: ["Sweet", "Popular"],
-      image: "/images/cafe/nutella_waffle.png",
-    },
+    { name: "Mojito", category: "beverages", isVeg: true, price: 90, description: "Refreshing mint and lime drink.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
+    { name: "Milkshake", category: "beverages", isVeg: true, price: 100, description: "Thick, creamy milkshake in various flavors.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
+    { name: "Crushers", category: "beverages", isVeg: true, price: 100, description: "Ice-blended fruity crushers.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
+    { name: "Monster Energy", category: "beverages", isVeg: true, price: 110, description: "Monster energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages.png" },
+    { name: "Redbull", category: "beverages", isVeg: true, price: 110, description: "Redbull energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages.png" },
+    { name: "Hell Energy", category: "beverages", isVeg: true, price: 80, description: "Hell energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages.png" },
+    { name: "Soft Drinks", category: "beverages", isVeg: true, price: 40, description: "Choice of Pepsi, Coke, Sprite, or Fanta.", tags: ["Soda"], image: "/images/cafe/beverages.png" },
+    { name: "Smoodh", category: "beverages", isVeg: true, price: 40, description: "Creamy flavored dairy beverage.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
   ];
 
   const filteredItems = menuItems.filter((item) => {
@@ -252,6 +132,31 @@ export default function CafeClient() {
           Fresh snacks, hot meals, and high-energy drinks delivered straight to your gaming desk. Keep playing, we will take care of the cravings!
         </p>
       </motion.div>
+
+      {/* Controls: Search and Tabs */}
+      <div className="max-w-6xl mx-auto mb-10 relative z-10 flex flex-col gap-6">
+
+        {/* Category Tabs */}
+        <div className="flex overflow-x-auto gap-3 pb-4 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-1">
+          {categories.map((category) => {
+            const isActive = activeCategory === category.id;
+            return (
+              <button
+                key={category.id}
+                onClick={() => setActiveCategory(category.id)}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-heading font-bold uppercase tracking-wider text-xs transition-all flex-shrink-0 snap-center border ${
+                  isActive
+                    ? "bg-[#DC2626] border-[#DC2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]"
+                    : "bg-[#111111]/60 border-white/5 text-gray-400 hover:text-white hover:border-white/20 backdrop-blur-sm"
+                }`}
+              >
+                {category.icon}
+                {category.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
       {/* Menu Grid */}
       <div className="max-w-6xl mx-auto relative z-10">
         <AnimatePresence mode="popLayout">
@@ -275,14 +180,11 @@ export default function CafeClient() {
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 opacity-70 group-hover:opacity-90"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 opacity-70 group-hover:opacity-90 will-change-transform"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/45 to-transparent" />
-                    
-                    {/* Pricing Tag Overlay */}
-                    <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-lg bg-black/85 border border-white/10 text-white font-heading font-black text-sm backdrop-blur-md shadow-md">
-                      ₹{item.price}
-                    </div>
 
                     {/* Indian Veg / Non-Veg Icon Overlay */}
                     <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/80 px-2.5 py-1 rounded-lg border border-white/5 backdrop-blur-sm shadow-md">

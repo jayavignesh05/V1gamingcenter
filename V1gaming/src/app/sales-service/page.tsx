@@ -43,8 +43,36 @@ export default function SalesService() {
     },
   ];
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "PC & Console Repair Services",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "V1 Gaming Center"
+    },
+    "description": "Professional gaming console and PC repair services including thermal paste replacement, heatsink clearing, stick drift fix, and software repairs in Chennai.",
+    "serviceType": "Electronics Repair",
+    "areaServed": "Chennai",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Console Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Console Deep Clean" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Controller Repair" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Disc Drive Fix" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "OS & Warranty Advisory" } }
+      ]
+    }
+  };
+
   return (
-    <main className="min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto selection:bg-[#00D4FF]/30 relative overflow-hidden">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <main className="min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto selection:bg-[#00D4FF]/30 relative overflow-hidden">
       <div className="absolute top-[10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-[#DC2626]/5 blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-[20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#00D4FF]/5 blur-[150px] pointer-events-none -z-10" />
 
@@ -60,7 +88,7 @@ export default function SalesService() {
           Hardware & Professional repairs
         </div>
         <h1 className="text-5xl md:text-7xl font-heading font-black mb-4 uppercase text-white tracking-tight drop-shadow-[0_0_30px_rgba(0,212,255,0.15)]">
-          SALES & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D4FF] to-blue-500">SERVICE</span>
+          SALES & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D4FF] to-blue-500">SERVICES</span>
         </h1>
         <p className="text-gray-400 max-w-2xl mx-auto font-medium text-base sm:text-lg">
           Your elite destination for console hardware purchases, premium accessories, and superfast, professional diagnostic repair services in Chennai.
@@ -191,8 +219,8 @@ export default function SalesService() {
             </a>
           </div>
         </motion.div>
-
       </div>
-    </main>
+      </main>
+    </>
   );
 }

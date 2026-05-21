@@ -9,7 +9,7 @@ export default function Footer() {
     { name: "VIP Lounge", path: "/lounge" },
     { name: "Cafe", path: "/cafe" },
     { name: "Gallery", path: "/gallery" },
-    { name: "Sales & Service", path: "/sales-service" },
+    { name: "Sales & Services", path: "/sales-service" },
     { name: "Feedback", path: "https://maps.app.goo.gl/EMnAZ5Kd7Yp7dCUr8" },
   ];
 

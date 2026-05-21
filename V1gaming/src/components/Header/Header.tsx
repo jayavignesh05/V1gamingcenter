@@ -16,7 +16,7 @@ export default function Header() {
     { name: "Gaming Zones", path: "/zones" },
     { name: "VIP Lounge", path: "/lounge" },
     { name: "Cafe", path: "/cafe" },
-    { name: "Sales & Service", path: "/sales-service" },
+    { name: "Sales & Services", path: "/sales-service" },
   ];
 
   return (

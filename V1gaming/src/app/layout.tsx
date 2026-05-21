@@ -114,7 +114,7 @@ const localBusinessSchema = {
   logo: `${SITE_URL}/images/og-image.jpg`,
   image: `${SITE_URL}/images/og-image.jpg`,
   description:
-    "V1 Gaming Center is Chennai's #1 premium esports, gaming cafe and console repair center located at 98, Red Hills Road, Kalpalayam, Redhills, Chennai-600099. We offer PS5, PS4, VR, Simulation, and VIP Lounge experiences.",
+    "V1 Gaming Center is Chennai's #1 premium esports, gaming cafe, PC/Console repair center, and OTT private theater located at 98, Red Hills Road, Kalpalayam, Redhills, Chennai-600099. We offer PS5, PS4, VR, Simulation, VIP Celebrations Lounge, and in-house cafe experiences.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "98, Red Hills Road, Kalpalayam, Redhills",
@@ -158,6 +158,21 @@ const localBusinessSchema = {
     {
       "@type": "LocationFeatureSpecification",
       name: "VIP Lounge",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Private OTT Theater",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "PC & Console Repair Services",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "In-House Cafe",
       value: true,
     },
     {

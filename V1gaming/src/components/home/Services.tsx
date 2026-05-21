@@ -68,8 +68,9 @@ export default function Services() {
               key={idx}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "50px" }}
               transition={{ duration: 0.5, delay: idx * 0.12 }}
+              className="transform-gpu"
             >
               <Link
                 href={service.href}
@@ -79,7 +80,9 @@ export default function Services() {
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500 will-change-transform"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/40 to-transparent" />
                 </div>

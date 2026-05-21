@@ -163,7 +163,9 @@ export default function GamingZonesClient() {
                   <img
                     src={zone.image}
                     alt={zone.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 opacity-65 group-hover:opacity-85"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 opacity-65 group-hover:opacity-85 will-change-transform"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent z-10" />
                   <div className="absolute top-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-black/85 border border-white/15 backdrop-blur-md flex items-baseline gap-0.5 shadow-lg">
