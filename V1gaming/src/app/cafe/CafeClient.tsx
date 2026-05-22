@@ -55,11 +55,11 @@ export default function CafeClient() {
     { name: "Chicken Momo", category: "momos", isVeg: false, price: 110, description: "Steamed dumplings stuffed with juicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Momos/Chicken-momo.jpg" },
     { name: "Veg Momo", category: "momos", isVeg: true, price: 90, description: "Steamed dumplings with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/Momos/Veg-momo.jpg" },
 
-    // Seafood
+   
     { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/Seafood/Crab-Lollipop.jpeg" },
     { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/Seafood/Fish-Finger.jpg" },
 
-    // Sandwich
+    
     { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
     { name: "Chicken Sandwich", category: "sandwich", isVeg: false, price: 110, description: "Grilled chicken filling. With or without toast.", tags: ["Non-Veg"], image: "/images/cafe/sandwich.png" },
     { name: "Chilli Cheese Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy chilli and melted cheese.", tags: ["Spicy", "Cheesy"], image: "/images/cafe/sandwich.png" },
