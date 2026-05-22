@@ -49,7 +49,7 @@ export default function CafeClient() {
     { name: "Chicken Nuggets", category: "nuggets", isVeg: false, price: 120, description: "Classic golden fried chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Chicken-nuggets.png" },
     { name: "Potato Nuggets", category: "nuggets", isVeg: true, price: 100, description: "Crispy potato bites.", tags: ["Veg"], image: "/images/cafe/Nuggets/Potato-nuggets.jpg" },
     { name: "Pop Corn Chicken", category: "nuggets", isVeg: false, price: 130, description: "Bite-sized crunchy chicken popcorn.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Pop-corn-chicken.jpg" },
-    { name: "Mini Chicken Nuggets", category: "nuggets", isVeg: false, price: 110, description: "Small, bite-sized chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Mini-Chicken-nuggets.webp" },
+    { name: "Mini Chicken Nuggets", category: "nuggets", isVeg: false, price: 110, description: "Small, bite-sized chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Mini-chicken-nuggets.webp" },
 
     // Momos
     { name: "Chicken Momo", category: "momos", isVeg: false, price: 110, description: "Steamed dumplings stuffed with juicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Momos/Chicken-momo.jpg" },
