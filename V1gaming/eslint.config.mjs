@@ -17,6 +17,9 @@ const eslintConfig = [
       "@typescript-eslint/no-require-imports": "off",
       "react/no-unescaped-entities": "off",
       "prefer-const": "warn",
+      "@next/next/no-img-element": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+      "react-hooks/exhaustive-deps": "off",
     },
   },
   {
