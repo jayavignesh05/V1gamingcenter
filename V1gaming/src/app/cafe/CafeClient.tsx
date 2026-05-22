@@ -59,7 +59,7 @@ export default function CafeClient() {
     { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/Seafood/Crab-Lollipop.jpeg" },
     { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/Seafood/Fish-Finger.jpg" },
 
-    // Sandwich
+    
     { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
     { name: "Chicken Sandwich", category: "sandwich", isVeg: false, price: 110, description: "Grilled chicken filling. With or without toast.", tags: ["Non-Veg"], image: "/images/cafe/sandwich.png" },
     { name: "Chilli Cheese Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy chilli and melted cheese.", tags: ["Spicy", "Cheesy"], image: "/images/cafe/sandwich.png" },
