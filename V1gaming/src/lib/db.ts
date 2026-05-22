@@ -44,7 +44,7 @@ export async function initDb() {
       await pool.query("ALTER TABLE reservations ADD COLUMN zone_type VARCHAR(100) NOT NULL DEFAULT 'PS5 Zone'");
       console.log("Reservations table altered successfully: added zone_type column.");
     } catch (alterErr: any) {
-      if (alterErr.code !== 'ER_DUP_COLUMN_NAME') {
+      if (alterErr.code !== 'ER_DUP_COLUMN_NAME' && alterErr.code !== 'ER_DUP_FIELDNAME' && alterErr.errno !== 1060) {
         console.warn("Alter table reservations warning (zone_type):", alterErr.message);
       }
     }
@@ -53,7 +53,7 @@ export async function initDb() {
       await pool.query("ALTER TABLE reservations ADD COLUMN station_id VARCHAR(20) NOT NULL DEFAULT 'Station 1'");
       console.log("Reservations table altered successfully: added station_id column.");
     } catch (alterErr: any) {
-      if (alterErr.code !== 'ER_DUP_COLUMN_NAME') {
+      if (alterErr.code !== 'ER_DUP_COLUMN_NAME' && alterErr.code !== 'ER_DUP_FIELDNAME' && alterErr.errno !== 1060) {
         console.warn("Alter table reservations warning (station_id):", alterErr.message);
       }
     }
@@ -62,7 +62,7 @@ export async function initDb() {
       await pool.query("ALTER TABLE reservations ADD COLUMN station_name VARCHAR(100) NULL");
       console.log("Reservations table altered successfully: added station_name column.");
     } catch (alterErr: any) {
-      if (alterErr.code !== 'ER_DUP_COLUMN_NAME') {
+      if (alterErr.code !== 'ER_DUP_COLUMN_NAME' && alterErr.code !== 'ER_DUP_FIELDNAME' && alterErr.errno !== 1060) {
         console.warn("Alter table reservations warning (station_name):", alterErr.message);
       }
     }
