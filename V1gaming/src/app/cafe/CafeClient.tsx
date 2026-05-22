@@ -40,24 +40,24 @@ export default function CafeClient() {
 
   const menuItems: MenuItem[] = [
     // French Fries
-    { name: "Plain Fries", category: "fries", isVeg: true, price: 80, description: "Crispy golden plain french fries.", tags: ["Classic"], image: "/images/cafe/french_fries.png" },
-    { name: "Masala Fries", category: "fries", isVeg: true, price: 90, description: "Fries tossed in spicy Indian masala.", tags: ["Spicy"], image: "/images/cafe/french_fries.png" },
-    { name: "Cheese Fries", category: "fries", isVeg: true, price: 100, description: "Loaded with melted cheese.", tags: ["Cheesy"], image: "/images/cafe/french_fries.png" },
-    { name: "Special Spicy Fries", category: "fries", isVeg: true, price: 110, description: "Extra hot and spicy signature fries.", tags: ["Extra Spicy"], image: "/images/cafe/french_fries.png" },
+    { name: "Plain Fries", category: "fries", isVeg: true, price: 80, description: "Crispy golden plain french fries.", tags: ["Classic"], image: "/images/cafe/French-Fries/FriesPlain.jpg" },
+    { name: "Masala Fries", category: "fries", isVeg: true, price: 90, description: "Fries tossed in spicy Indian masala.", tags: ["Spicy"], image: "/images/cafe/French-Fries/Masalafries.jpg" },
+    { name: "Cheese Fries", category: "fries", isVeg: true, price: 100, description: "Loaded with melted cheese.", tags: ["Cheesy"], image: "/images/cafe/French-Fries/Cheesefries.png" },
+    { name: "Special Spicy Fries", category: "fries", isVeg: true, price: 110, description: "Extra hot and spicy signature fries.", tags: ["Extra Spicy"], image: "/images/cafe/French-Fries/FriesSpicy.png" },
 
     // Nuggets
-    { name: "Chicken Nuggets", category: "nuggets", isVeg: false, price: 120, description: "Classic golden fried chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/nuggets.png" },
-    { name: "Potato Nuggets", category: "nuggets", isVeg: true, price: 100, description: "Crispy potato bites.", tags: ["Veg"], image: "/images/cafe/nuggets.png" },
-    { name: "Pop Corn Chicken", category: "nuggets", isVeg: false, price: 130, description: "Bite-sized crunchy chicken popcorn.", tags: ["Non-Veg"], image: "/images/cafe/nuggets.png" },
-    { name: "Mini Chicken Nuggets", category: "nuggets", isVeg: false, price: 110, description: "Small, bite-sized chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/nuggets.png" },
+    { name: "Chicken Nuggets", category: "nuggets", isVeg: false, price: 120, description: "Classic golden fried chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Chicken-nuggets.png" },
+    { name: "Potato Nuggets", category: "nuggets", isVeg: true, price: 100, description: "Crispy potato bites.", tags: ["Veg"], image: "/images/cafe/Nuggets/Potato-nuggets.jpg" },
+    { name: "Pop Corn Chicken", category: "nuggets", isVeg: false, price: 130, description: "Bite-sized crunchy chicken popcorn.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Pop-corn-chicken.jpg" },
+    { name: "Mini Chicken Nuggets", category: "nuggets", isVeg: false, price: 110, description: "Small, bite-sized chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Mini-Chicken-nuggets.webp" },
 
     // Momos
-    { name: "Chicken Momo", category: "momos", isVeg: false, price: 110, description: "Steamed dumplings stuffed with juicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/momos.png" },
-    { name: "Veg Momo", category: "momos", isVeg: true, price: 90, description: "Steamed dumplings with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/momos.png" },
+    { name: "Chicken Momo", category: "momos", isVeg: false, price: 110, description: "Steamed dumplings stuffed with juicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Momos/Chicken-momo.jpg" },
+    { name: "Veg Momo", category: "momos", isVeg: true, price: 90, description: "Steamed dumplings with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/Momos/Veg-momo.jpg" },
 
     // Seafood
-    { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/nuggets.png" },
-    { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/nuggets.png" },
+    { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/Seafood/Crab-Lollipop.jpeg" },
+    { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/Seafood/Fish-Finger.jpg" },
 
     // Sandwich
     { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
