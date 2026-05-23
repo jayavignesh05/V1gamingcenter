@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 export default function TrendingTitles() {
@@ -59,12 +60,12 @@ export default function TrendingTitles() {
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 transform-gpu"
             >
-              <img
+              <Image
                 src={game.img}
                 alt={game.name}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-60 group-hover:opacity-100 will-change-transform"
+                fill
+                sizes="(max-width: 640px) 33vw, (max-width: 1024px) 16vw, 11vw"
+                className="object-cover group-hover:scale-110 transition-transform duration-500 opacity-60 group-hover:opacity-100 will-change-transform"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
               <div className="absolute bottom-4 left-4 right-4 text-center">

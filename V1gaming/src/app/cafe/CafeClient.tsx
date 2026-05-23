@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   UtensilsCrossed,
@@ -177,12 +178,12 @@ export default function CafeClient() {
                 >
                   {/* Item Image with zoom effect */}
                   <div className="relative h-48 w-full overflow-hidden">
-                    <img
+                    <Image
                       src={item.image}
                       alt={item.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 opacity-70 group-hover:opacity-90 will-change-transform"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 opacity-70 group-hover:opacity-90 will-change-transform"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/45 to-transparent" />
 

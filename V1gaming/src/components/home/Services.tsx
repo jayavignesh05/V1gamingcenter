@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { Car, Gamepad2, Crown, ArrowRight } from "lucide-react";
 
 export default function Services() {
@@ -77,12 +78,12 @@ export default function Services() {
                 className={`glass-card relative h-[400px] flex flex-col group ${service.border} overflow-hidden`}
               >
                 <div className="absolute inset-0 z-0">
-                  <img
+                  <Image
                     src={service.image}
                     alt={service.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500 will-change-transform"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    className="object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500 will-change-transform"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/40 to-transparent" />
                 </div>

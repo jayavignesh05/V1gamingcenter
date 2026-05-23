@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { fadeIn, fadeUp } from "./transitions";
 import GradientBlinds from "./GradientBlinds";
@@ -67,21 +68,27 @@ export default function Hero() {
               <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-[400px] group-hover:h-[400px] opacity-10" />
             </div>
 
-            <img
+            <Image
               src="/images/joystick.webp"
               alt="joystick"
+              width={32}
+              height={32}
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 opacity-0 transition-all duration-500 ease-out group-hover:-translate-y-16 group-hover:-translate-x-24 group-hover:-rotate-12 group-hover:opacity-100 pointer-events-none drop-shadow-[0_0_15px_rgba(255,255,255,0.6)]"
             />
 
-            <img
+            <Image
               src="/images/joystick.webp"
               alt="joystick"
+              width={40}
+              height={40}
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 opacity-0 transition-all duration-700 ease-out group-hover:-translate-y-20 group-hover:translate-x-20 group-hover:rotate-45 group-hover:opacity-100 pointer-events-none drop-shadow-[0_0_15px_rgba(0,212,255,0.5)]"
             />
 
-            <img
+            <Image
               src="/images/joystick.webp"
               alt="joystick"
+              width={28}
+              height={28}
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 opacity-0 transition-all duration-400 ease-out group-hover:translate-y-10 group-hover:-translate-x-20 group-hover:-rotate-45 group-hover:opacity-100 pointer-events-none drop-shadow-[0_0_15px_rgba(255,215,0,0.5)]"
             />
 
