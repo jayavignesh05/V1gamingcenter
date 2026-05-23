@@ -60,19 +60,19 @@ export default function CafeClient() {
     { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/Seafood/Crab-Lollipop.jpeg" },
     { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/Seafood/Fish-Finger.jpg" },
 
-    
-    { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
-    { name: "Chicken Sandwich", category: "sandwich", isVeg: false, price: 110, description: "Grilled chicken filling. With or without toast.", tags: ["Non-Veg"], image: "/images/cafe/sandwich.png" },
-    { name: "Chilli Cheese Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy chilli and melted cheese.", tags: ["Spicy", "Cheesy"], image: "/images/cafe/sandwich.png" },
-    { name: "Paneer Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy paneer tikka filling.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
-    { name: "Corn Sandwich", category: "sandwich", isVeg: true, price: 90, description: "Sweet corn and cheese filling.", tags: ["Veg"], image: "/images/cafe/sandwich.png" },
+
+    { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/Sandwich/Veg-Sandwich.jpg" },
+    { name: "Chicken Sandwich", category: "sandwich", isVeg: false, price: 110, description: "Grilled chicken filling. With or without toast.", tags: ["Non-Veg"], image: "/images/cafe/Sandwich/Chicken-Sandwich.jpg" },
+    { name: "Chilli Cheese Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy chilli and melted cheese.", tags: ["Spicy", "Cheesy"], image: "/images/cafe/Sandwich/Chilli-Cheese-Sandwich.jpg" },
+    { name: "Paneer Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy paneer tikka filling.", tags: ["Veg"], image: "/images/cafe/Sandwich/Paneer-Sandwich.jpg" },
+    { name: "Corn Sandwich", category: "sandwich", isVeg: true, price: 90, description: "Sweet corn and cheese filling.", tags: ["Veg"], image: "/images/cafe/Sandwich/Corn-Sandwich.jpg" },
 
     // Bread Omelette
-    { name: "Plain Bread Omelette", category: "omelette", isVeg: false, price: 50, description: "Classic street-style bread omelette.", tags: ["Egg"], image: "/images/cafe/sandwich.png" },
-    { name: "Mayo Bread Omelette", category: "omelette", isVeg: false, price: 60, description: "Omelette loaded with creamy mayo.", tags: ["Egg"], image: "/images/cafe/sandwich.png" },
-    { name: "Cheese Bread Omelette", category: "omelette", isVeg: false, price: 70, description: "Omelette with gooey melted cheese.", tags: ["Cheesy"], image: "/images/cafe/sandwich.png" },
-    { name: "Stuffed Chicken Omelette", category: "omelette", isVeg: false, price: 90, description: "Omelette stuffed with spicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/sandwich.png" },
-    { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/sandwich.png" },
+    { name: "Plain Bread Omelette", category: "omelette", isVeg: false, price: 50, description: "Classic street-style bread omelette.", tags: ["Egg"], image: "/images/cafe/Omelette/Plain-Bread-Omelette.jpg" },
+    { name: "Mayo Bread Omelette", category: "omelette", isVeg: false, price: 60, description: "Omelette loaded with creamy mayo.", tags: ["Egg"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.jpg" },
+    { name: "Cheese Bread Omelette", category: "omelette", isVeg: false, price: 70, description: "Omelette with gooey melted cheese.", tags: ["Cheesy"], image: "/images/cafe/Omelette/Cheese-Bread-Omelette.jpg" },
+    { name: "Stuffed Chicken Omelette", category: "omelette", isVeg: false, price: 90, description: "Omelette stuffed with spicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Omelette/Stuffed-Chicken-Omelette.jpg" },
+    { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/Omelette/Special-Jumbo-Combo.jpg" },
 
     // Pop Corn
     { name: "Regular Pop Corn", category: "popcorn", isVeg: true, price: 60, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/french_fries.png" },
@@ -145,11 +145,10 @@ export default function CafeClient() {
               <button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-heading font-bold uppercase tracking-wider text-xs transition-all flex-shrink-0 snap-center border ${
-                  isActive
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-heading font-bold uppercase tracking-wider text-xs transition-all flex-shrink-0 snap-center border ${isActive
                     ? "bg-[#DC2626] border-[#DC2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]"
                     : "bg-[#111111]/60 border-white/5 text-gray-400 hover:text-white hover:border-white/20 backdrop-blur-sm"
-                }`}
+                  }`}
               >
                 {category.icon}
                 {category.name}
@@ -190,14 +189,12 @@ export default function CafeClient() {
                     {/* Indian Veg / Non-Veg Icon Overlay */}
                     <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-black/80 px-2.5 py-1 rounded-lg border border-white/5 backdrop-blur-sm shadow-md">
                       <div
-                        className={`w-3.5 h-3.5 border flex items-center justify-center p-0.5 rounded-sm ${
-                          item.isVeg ? "border-green-600" : "border-red-600"
-                        }`}
+                        className={`w-3.5 h-3.5 border flex items-center justify-center p-0.5 rounded-sm ${item.isVeg ? "border-green-600" : "border-red-600"
+                          }`}
                       >
                         <div
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            item.isVeg ? "bg-green-600" : "bg-red-600"
-                          }`}
+                          className={`w-1.5 h-1.5 rounded-full ${item.isVeg ? "bg-green-600" : "bg-red-600"
+                            }`}
                         />
                       </div>
                       <span className="text-[9px] font-black tracking-wider text-gray-300 uppercase">

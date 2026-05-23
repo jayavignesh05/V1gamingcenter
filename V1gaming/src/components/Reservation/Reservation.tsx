@@ -139,7 +139,7 @@ export default function Reservation() {
       data.forEach((booking: Record<string, string>) => {
         let z = booking.console_id;
         let s = booking.station_id;
-        
+
         if (["Private Lounge", "Celebrations Lounge", "OTT Lounge"].includes(z)) {
           s = z;
           z = "VIP Lounge";
@@ -366,12 +366,12 @@ export default function Reservation() {
   // Compute current station's slots dynamically from allBookings
   const currentSlots: Slot[] = DEFAULT_SLOTS.map(time => {
     if (isPastSlot(selectedDate, time)) return { time, status: "past" };
-    
+
     let isBooked = false;
     if (["Private Lounge", "Celebrations Lounge", "OTT Lounge"].includes(activeTab)) {
       isBooked = (allBookings["Private Lounge"]?.["Station 1"]?.has(time) ?? false) ||
-                 (allBookings["Celebrations Lounge"]?.["Station 1"]?.has(time) ?? false) ||
-                 (allBookings["OTT Lounge"]?.["Station 1"]?.has(time) ?? false);
+        (allBookings["Celebrations Lounge"]?.["Station 1"]?.has(time) ?? false) ||
+        (allBookings["OTT Lounge"]?.["Station 1"]?.has(time) ?? false);
     } else {
       isBooked = allBookings[activeTab]?.[selectedStation]?.has(time) ?? false;
     }
@@ -447,18 +447,18 @@ export default function Reservation() {
                 if (isPastSlot(selectedDate, t)) return true;
                 if (activeTab === "VIP Lounge") {
                   return (allBookings["VIP Lounge"]?.["Private Lounge"]?.has(t) ?? false) ||
-                         (allBookings["VIP Lounge"]?.["Celebrations Lounge"]?.has(t) ?? false) ||
-                         (allBookings["VIP Lounge"]?.["OTT Lounge"]?.has(t) ?? false);
+                    (allBookings["VIP Lounge"]?.["Celebrations Lounge"]?.has(t) ?? false) ||
+                    (allBookings["VIP Lounge"]?.["OTT Lounge"]?.has(t) ?? false);
                 }
                 return allBookings[activeTab]?.[station]?.has(t) ?? false;
               });
               const isActiveStation = selectedStation === station;
-              
+
               let displayStationName = station;
               if (activeTab === "VIP Lounge") {
-                 displayStationName = station === "Private Lounge" ? "Private Lounge Zone - PS5 PlayStation" : `${station} Zone`;
+                displayStationName = station === "Private Lounge" ? "Private Lounge Zone - PS5 PlayStation" : `${station} Zone`;
               }
-              
+
               return (
                 <button
                   key={station}
@@ -600,7 +600,7 @@ export default function Reservation() {
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-gray-400 font-medium">Station</span>
                   <span className="text-[#00D4FF] font-bold">
-                    {activeTab === "VIP Lounge" 
+                    {activeTab === "VIP Lounge"
                       ? (selectedStation === "Private Lounge" ? "Private Lounge Zone - PS5 PlayStation" : `${selectedStation} Zone`)
                       : `${activeTab} ${selectedStation}`}
                   </span>
@@ -769,7 +769,7 @@ export default function Reservation() {
                     <div className="flex justify-between items-center py-1.5 border-b border-white/5">
                       <span className="text-gray-400 font-semibold uppercase text-xs tracking-wider">Gaming Station</span>
                       <span className="text-[#00D4FF] font-bold">
-                        {activeTab === "VIP Lounge" 
+                        {activeTab === "VIP Lounge"
                           ? (selectedStation === "Private Lounge" ? "Private Lounge Zone - PS5 PlayStation" : `${selectedStation} Zone`)
                           : `${activeTab} ${selectedStation}`}
                       </span>
