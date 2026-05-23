@@ -159,6 +159,7 @@ export default function LoungeClient() {
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/65 to-transparent z-10"></div>
+              
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF006E]/10 rounded-full blur-2xl transform-gpu z-10"></div>
               <div className="absolute inset-0 z-20 p-8 flex flex-col justify-end">
                 <h3 className="text-2xl font-heading font-black text-white uppercase mb-1">{opt.title}</h3>
