@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Image as ImageIcon, Maximize2, Calendar } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { easeCustom } from "@/components/home/transitions";
 
 interface GalleryItem {
@@ -369,10 +370,11 @@ export default function GalleryClient() {
                   transition={{ duration: 0.3 }}
                   className="relative w-full aspect-video md:aspect-[21/9] lg:max-h-[70vh] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-950"
                 >
-                  <img
+                  <Image
                     src={filteredItems[lightboxIndex].image}
                     alt={filteredItems[lightboxIndex].title}
-                    className="w-full h-full object-cover object-center"
+                    fill
+                    className="object-cover object-center"
                   />
                   {/* Subtle edge shadow inside */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />

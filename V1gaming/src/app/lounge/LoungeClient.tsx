@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Crown, Users, GlassWater, Volume2, MonitorPlay } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function LoungeClient() {
   const features = [
@@ -150,12 +151,11 @@ export default function LoungeClient() {
               className="relative h-64 md:h-80 rounded-2xl overflow-hidden group border border-white/10 hover:border-[#FF006E]/40 transition-colors"
             >
               {opt.image && (
-                <img
+                <Image
                   src={opt.image}
                   alt={opt.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out z-0 will-change-transform"
+                  fill
+                  className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out z-0 will-change-transform"
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/65 to-transparent z-10"></div>

@@ -73,21 +73,27 @@ export default function Header() {
                 <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover/btn:w-[200px] group-hover/btn:h-[200px] opacity-10" />
               </div>
 
-              <img
+              <Image
                 src="/images/joystick.webp"
                 alt="joystick"
+                width={32}
+                height={32}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 opacity-0 transition-all duration-500 ease-out group-hover/btn:-translate-y-10 group-hover/btn:-translate-x-12 group-hover/btn:-rotate-12 group-hover/btn:opacity-100 pointer-events-none drop-shadow-[0_0_10px_rgba(255,255,255,0.6)]"
               />
 
-              <img
+              <Image
                 src="/images/joystick.webp"
                 alt="joystick"
+                width={32}
+                height={32}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 opacity-0 transition-all duration-700 ease-out group-hover/btn:-translate-y-12 group-hover/btn:translate-x-12 group-hover/btn:rotate-45 group-hover/btn:opacity-100 pointer-events-none drop-shadow-[0_0_10px_rgba(0,212,255,0.5)]"
               />
 
-              <img
+              <Image
                 src="/images/joystick.webp"
                 alt="joystick"
+                width={32}
+                height={32}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 opacity-0 transition-all duration-400 ease-out group-hover/btn:translate-y-6 group-hover/btn:-translate-x-10 group-hover/btn:-rotate-45 group-hover/btn:opacity-100 pointer-events-none drop-shadow-[0_0_10px_rgba(255,215,0,0.5)]"
               />
 

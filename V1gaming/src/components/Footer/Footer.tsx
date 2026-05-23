@@ -1,6 +1,7 @@
 import { MapPin, Mail, Phone, Gamepad2 } from "lucide-react";
 import Link from "next/link";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import Image from "next/image";
 
 export default function Footer() {
   const links = [
@@ -20,9 +21,11 @@ export default function Footer() {
 
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="flex items-center gap-1 mb-4">
-              <img
+              <Image
                 src="/images/V1logo.png"
                 alt="V1 Gaming Logo"
+                width={48}
+                height={48}
                 className="h-12 w-12 object-contain flex-shrink-0"
               />
               <span className="font-heading font-black text-xl tracking-wider text-white uppercase leading-none">

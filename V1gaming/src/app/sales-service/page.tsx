@@ -3,6 +3,7 @@
 import { Wrench, MonitorSmartphone, Settings, ShieldCheck, ShoppingBag, ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function SalesService() {
   const sales = [
@@ -125,10 +126,11 @@ export default function SalesService() {
               >
                 <div className="relative h-48 md:h-auto md:w-2/5 overflow-hidden border-b md:border-b-0 md:border-r border-white/5 bg-[#090909] flex-shrink-0">
                   <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#111111] via-transparent to-transparent z-10" />
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-108 transition-all duration-500 ease-out"
+                    fill
+                    className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-108 transition-all duration-500 ease-out"
                   />
                 </div>
 
