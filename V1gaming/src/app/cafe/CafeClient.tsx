@@ -73,7 +73,7 @@ export default function CafeClient() {
     { name: "Mayo Bread Omelette", category: "omelette", isVeg: false, price: 60, description: "Omelette loaded with creamy mayo.", tags: ["Egg"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.jpg" },
     { name: "Cheese Bread Omelette", category: "omelette", isVeg: false, price: 70, description: "Omelette with gooey melted cheese.", tags: ["Cheesy"], image: "/images/cafe/Omelette/Cheese-Bread-Omelette.jpg" },
     { name: "Chicken Bread Omelette", category: "omelette", isVeg: false, price: 90, description: "Omelette stuffed with spicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Omelette/Chicken-Bread-Omelette.webp" },
-    { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/Omelette/Special-Jumbo-Combo.jpg" },
+    { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.jpg" },
 
     // Pop Corn
     { name: "Regular Pop Corn", category: "popcorn", isVeg: true, price: 60, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/Popcorn/Regular-popcorn.jpg" },
