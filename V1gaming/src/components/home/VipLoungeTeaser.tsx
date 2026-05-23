@@ -61,7 +61,7 @@ export default function VipLoungeTeaser() {
           className="w-full lg:w-1/2"
         >
           <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(255,0,110,0.15)]">
-            <div className="absolute inset-0 bg-[url('/images/viplounge.jpg')] bg-cover bg-center opacity-70 hover:opacity-90 transition-opacity duration-700" />
+            <div className="absolute inset-0 bg-[url('/images/viplounge.webp')] bg-cover bg-center opacity-70 hover:opacity-90 transition-opacity duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/60 to-transparent" />
           </div>
         </motion.div>
