@@ -138,7 +138,7 @@ export default function CafeClient() {
       <div className="max-w-6xl mx-auto mb-10 relative z-10 flex flex-col gap-6">
 
         {/* Category Tabs */}
-        <div className="flex overflow-x-auto gap-3 pb-4 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-1">
+        <div className="flex overflow-x-auto gap-3 pb-4 snap-x px-1 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20 hover:[&::-webkit-scrollbar-thumb]:bg-[#DC2626]/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-all">
           {categories.map((category) => {
             const isActive = activeCategory === category.id;
             return (

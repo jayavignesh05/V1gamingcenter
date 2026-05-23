@@ -420,7 +420,7 @@ export default function Reservation() {
         </div>
 
         {/* Tabs - Sleek horizontal scroll on mobile, wrap grid on desktop */}
-        <div className="flex flex-nowrap overflow-x-auto gap-2 mb-8 pb-3 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
+        <div className="flex flex-nowrap overflow-x-auto gap-2 mb-8 pb-3 snap-x [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20 hover:[&::-webkit-scrollbar-thumb]:bg-[#DC2626]/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-all -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
           {["PS5", "PS4", "Simulation", "VR", "VIP Lounge"].map((tab) => {
             const tabName = tab === "VIP Lounge" ? "VIP Lounge Zone" : `${tab} Zone`;
             return (
