@@ -9,126 +9,27 @@ import { easeCustom } from "@/components/home/transitions";
 
 interface GalleryItem {
   id: number;
-  title: string;
-  description: string;
   image: string;
-  category: string;
   className: string;
-  color: string;
   borderGlow: string;
 }
 
 const galleryItems: GalleryItem[] = [
-  {
-    id: 1,
-    title: "V1 VIP Lounge Suite",
-    description: "Premium room with Majestic high-definition projection, Dolby Atmos, and luxuriously upholstered couches.",
-    image: "/images/viplounge.jpg",
-    category: "VIP Lounge & Events",
-    className: "col-span-1 md:col-span-2 md:row-span-2 min-h-[300px] md:min-h-[480px]",
-    color: "from-[#FF006E]/80 to-purple-600/80",
-    borderGlow: "group-hover:border-[#FF006E]/40 group-hover:shadow-[0_0_30px_rgba(255,0,110,0.3)]",
-  },
-  {
-    id: 2,
-    title: "Motion Cockpit Simulator",
-    description: "Feel every turn with professional direct-drive steering and tactile transducers.",
-    image: "/images/simulation_new.png",
-    category: "Zones & Gear",
-    className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]",
-    color: "from-[#DC2626]/80 to-red-600/80",
-    borderGlow: "group-hover:border-[#DC2626]/40 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.3)]",
-  },
-  {
-    id: 3,
-    title: "PS5 Esports Arena",
-    description: "Lag-free gaming setups with premium 144Hz monitors and DualSense controllers.",
-    image: "/images/ps5_new.jpg",
-    category: "Zones & Gear",
-    className: "col-span-1 md:row-span-2 min-h-[300px] md:min-h-[480px]",
-    color: "from-blue-600/80 to-indigo-600/80",
-    borderGlow: "group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(37,99,235,0.3)]",
-  },
-  {
-    id: 4,
-    title: "Full-Scale VR Cage",
-    description: "Wireless VR headsets with overhead cable pulleys for complete freedom of movement.",
-    image: "/images/vr_gameplay.png",
-    category: "Zones & Gear",
-    className: "col-span-1 md:row-span-1 min-h-[220px]",
-    color: "from-emerald-500/80 to-teal-600/80",
-    borderGlow: "group-hover:border-emerald-500/40 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]",
-  },
-  {
-    id: 5,
-    title: "Spider-Man 2 on PS5",
-    description: "Swinging through Marvel's New York at blazing fast speeds in stunning fidelity.",
-    image: "/images/spiderman2.webp",
-    category: "Popular Games",
-    className: "col-span-1 md:row-span-1 min-h-[220px]",
-    color: "from-red-500/80 to-blue-600/80",
-    borderGlow: "group-hover:border-red-500/40 group-hover:shadow-[0_0_30px_rgba(239,68,68,0.3)]",
-  },
-  {
-    id: 6,
-    title: "Celebration Zone",
-    description: "Host private birthday parties and local tournaments with custom decorations.",
-    image: "/images/full_party.png",
-    category: "VIP Lounge & Events",
-    className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]",
-    color: "from-purple-600/80 to-[#FF006E]/80",
-    borderGlow: "group-hover:border-purple-500/40 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.3)]",
-  },
-  {
-    id: 7,
-    title: "God of War Ragnarök",
-    description: "Embark on an epic Norse journey in stunning HDR on our premium PS5 setups.",
-    image: "/images/godofwar.avif",
-    category: "Popular Games",
-    className: "col-span-1 md:row-span-1 min-h-[220px]",
-    color: "from-amber-600/80 to-stone-600/80",
-    borderGlow: "group-hover:border-amber-500/40 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.3)]",
-  },
-  {
-    id: 8,
-    title: "Cooperative Sofa Bays",
-    description: "Enjoy multiplayer games with friends in comfortable couches with drinks.",
-    image: "/images/small_squad.png",
-    category: "VIP Lounge & Events",
-    className: "col-span-1 md:row-span-1 min-h-[220px]",
-    color: "from-orange-500/80 to-amber-600/80",
-    borderGlow: "group-hover:border-orange-500/40 group-hover:shadow-[0_0_30px_rgba(249,115,22,0.3)]",
-  },
-  {
-    id: 9,
-    title: "Esports Stage",
-    description: "Main stage for 5v5 tournaments, live casts, and massive cheering crowds.",
-    image: "/images/private_event.png",
-    category: "VIP Lounge & Events",
-    className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]",
-    color: "from-violet-600/80 to-indigo-600/80",
-    borderGlow: "group-hover:border-violet-500/40 group-hover:shadow-[0_0_30px_rgba(124,58,237,0.3)]",
-  },
-  {
-    id: 10,
-    title: "Black Ops 6 Multiplayer",
-    description: "Test your skill on competitive lobbies with state-of-the-art gaming gear.",
-    image: "/images/callofduty.webp",
-    category: "Popular Games",
-    className: "col-span-1 md:row-span-1 min-h-[220px]",
-    color: "from-yellow-600/80 to-amber-700/80",
-    borderGlow: "group-hover:border-yellow-500/40 group-hover:shadow-[0_0_30px_rgba(234,179,8,0.3)]",
-  },
-  {
-    id: 11,
-    title: "FC 24 Tournament",
-    description: "Kick off high-stakes matches on widescreen displays with zero lag.",
-    image: "/images/FC24.avif",
-    category: "Popular Games",
-    className: "col-span-1 md:row-span-1 min-h-[220px]",
-    color: "from-green-600/80 to-emerald-700/80",
-    borderGlow: "group-hover:border-green-500/40 group-hover:shadow-[0_0_30px_rgba(34,197,94,0.3)]",
-  }
+  { id: 1, image: "/images/gallary/DSC03183.JPG", className: "col-span-1 md:col-span-2 md:row-span-2 min-h-[300px] md:min-h-[480px]", borderGlow: "group-hover:border-[#FF006E]/40 group-hover:shadow-[0_0_30px_rgba(255,0,110,0.3)]" },
+  { id: 2, image: "/images/gallary/DSC03187.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-[#DC2626]/40 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.3)]" },
+  { id: 3, image: "/images/gallary/DSC03194.JPG", className: "col-span-1 md:row-span-2 min-h-[300px] md:min-h-[480px]", borderGlow: "group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(37,99,235,0.3)]" },
+  { id: 4, image: "/images/gallary/DSC03199.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-emerald-500/40 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]" },
+  { id: 5, image: "/images/gallary/DSC03201.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-amber-500/40 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.3)]" },
+  { id: 6, image: "/images/gallary/DSC03205.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-purple-500/40 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.3)]" },
+  { id: 7, image: "/images/gallary/DSC03209.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-violet-500/40 group-hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]" },
+  { id: 8, image: "/images/gallary/DSC03218.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-pink-500/40 group-hover:shadow-[0_0_30px_rgba(236,72,153,0.3)]" },
+  { id: 9, image: "/images/gallary/DSC03219.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-fuchsia-500/40 group-hover:shadow-[0_0_30px_rgba(217,70,239,0.3)]" },
+  { id: 10, image: "/images/gallary/DSC03234.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-yellow-500/40 group-hover:shadow-[0_0_30px_rgba(234,179,8,0.3)]" },
+  { id: 11, image: "/images/gallary/DSC03238.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-green-500/40 group-hover:shadow-[0_0_30px_rgba(34,197,94,0.3)]" },
+  { id: 12, image: "/images/gallary/DSC03240.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-cyan-500/40 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.3)]" },
+  { id: 13, image: "/images/gallary/DSC03241.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]" },
+  { id: 14, image: "/images/gallary/DSC03261.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-indigo-500/40 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.3)]" },
+  { id: 15, image: "/images/gallary/DSC03266.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-rose-500/40 group-hover:shadow-[0_0_30px_rgba(244,63,94,0.3)]" },
 ];
 
 export default function GalleryClient() {
@@ -249,32 +150,11 @@ export default function GalleryClient() {
                     style={{ backgroundImage: `url('${item.image}')` }}
                   />
 
-                  {/* Glassmorphic Shadow Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
-
-                  {/* Category Tag */}
-                  <div className="absolute top-4 left-4 z-20">
-                    <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white bg-black/60 backdrop-blur-md border border-white/10 rounded-full">
-                      {item.category}
-                    </span>
-                  </div>
-
                   {/* Hover Maximize Button */}
                   <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div className="p-2 rounded-full bg-[#DC2626]/20 border border-[#DC2626]/40 text-white backdrop-blur-sm shadow-[0_0_10px_rgba(220,38,38,0.3)]">
                       <Maximize2 className="w-4 h-4" />
                     </div>
-                  </div>
-
-                  {/* Contents */}
-                  <div className="absolute bottom-0 left-0 right-0 p-6 z-20 flex flex-col justify-end min-h-[140px]">
-                    <span className={`h-1 w-0 group-hover:w-16 bg-gradient-to-r ${item.color} rounded-full transition-all duration-500 mb-3`} />
-                    <h3 className="text-xl font-heading font-black text-white uppercase tracking-wide group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-colors duration-300">
-                      {item.title}
-                    </h3>
-                    <p className="text-gray-400 text-xs font-medium mt-1 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-75">
-                      {item.description}
-                    </p>
                   </div>
 
                   {/* Corner light reflection */}
@@ -372,27 +252,12 @@ export default function GalleryClient() {
                 >
                   <Image
                     src={filteredItems[lightboxIndex].image}
-                    alt={filteredItems[lightboxIndex].title}
+                    alt={`Gallery Image ${lightboxIndex + 1}`}
                     fill
                     className="object-cover object-center"
                   />
-                  {/* Subtle edge shadow inside */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
                 </motion.div>
               </AnimatePresence>
-
-              {/* Text Description Box */}
-              <div className="text-center space-y-1.5 max-w-xl px-4">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#DC2626]">
-                  {filteredItems[lightboxIndex].category}
-                </span>
-                <h2 className="text-xl sm:text-2xl font-heading font-black text-white uppercase tracking-wider">
-                  {filteredItems[lightboxIndex].title}
-                </h2>
-                <p className="text-gray-400 text-xs sm:text-sm font-medium">
-                  {filteredItems[lightboxIndex].description}
-                </p>
-              </div>
             </div>
           </motion.div>
         )}
