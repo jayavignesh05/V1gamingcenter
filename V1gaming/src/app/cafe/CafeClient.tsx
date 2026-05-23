@@ -37,6 +37,7 @@ export default function CafeClient() {
     { id: "popcorn", name: "Pop Corn", icon: <Sparkles className="w-4 h-4" /> },
     { id: "maggi", name: "Maggi", icon: <Flame className="w-4 h-4" /> },
     { id: "beverages", name: "Beverages", icon: <Coffee className="w-4 h-4" /> },
+    { id: "icecreams", name: "Ice Creams", icon: <Sparkles className="w-4 h-4" /> },
   ];
 
   const menuItems: MenuItem[] = [
@@ -85,14 +86,21 @@ export default function CafeClient() {
     { name: "Loaded Maggi", category: "maggi", isVeg: true, price: 90, description: "Add-ons: Paneer, Corn, and Cheese.", tags: ["Veg"], image: "/images/cafe/maggi/maggi.png" },
 
     // Beverages
-    { name: "Mojito", category: "beverages", isVeg: true, price: 90, description: "Refreshing mint and lime drink.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
-    { name: "Milkshake", category: "beverages", isVeg: true, price: 100, description: "Thick, creamy milkshake in various flavors.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
-    { name: "Crushers", category: "beverages", isVeg: true, price: 100, description: "Ice-blended fruity crushers.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
-    { name: "Monster Energy", category: "beverages", isVeg: true, price: 110, description: "Monster energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages.png" },
-    { name: "Redbull", category: "beverages", isVeg: true, price: 110, description: "Redbull energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages.png" },
-    { name: "Hell Energy", category: "beverages", isVeg: true, price: 80, description: "Hell energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages.png" },
-    { name: "Soft Drinks", category: "beverages", isVeg: true, price: 40, description: "Choice of Pepsi, Coke, Sprite, or Fanta.", tags: ["Soda"], image: "/images/cafe/beverages.png" },
-    { name: "Smoodh", category: "beverages", isVeg: true, price: 40, description: "Creamy flavored dairy beverage.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
+    { name: "Mojito", category: "beverages", isVeg: true, price: 90, description: "Refreshing mint and lime drink.", tags: ["Cold"], image: "/images/cafe/beverages/mojito.jpg" },
+    { name: "Milkshake", category: "beverages", isVeg: true, price: 100, description: "Thick, creamy milkshake in various flavors.", tags: ["Cold"], image: "/images/cafe/beverages/milkshake.jpg" },
+    { name: "Crushers", category: "beverages", isVeg: true, price: 100, description: "Ice-blended fruity crushers.", tags: ["Cold"], image: "/images/cafe/beverages/beverages.png" },
+    { name: "Monster Energy", category: "beverages", isVeg: true, price: 110, description: "Monster energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/monster.jpg" },
+    { name: "Redbull", category: "beverages", isVeg: true, price: 110, description: "Redbull energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/red-bull.jpg" },
+    { name: "Hell Energy", category: "beverages", isVeg: true, price: 80, description: "Hell energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/hell.jpg" },
+    { name: "Soft Drinks", category: "beverages", isVeg: true, price: 40, description: "Choice of Pepsi, Coke, Sprite, or Fanta.", tags: ["Soda"], image: "/images/cafe/beverages/soft-drinks.jpg" },
+    { name: "Smoodh", category: "beverages", isVeg: true, price: 40, description: "Creamy flavored dairy beverage.", tags: ["Cold"], image: "/images/cafe/beverages/smoodh.jpg" },
+
+    // Ice Creams
+    { name: "Chocolate Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Rich chocolate flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/chocolate.png" },
+    { name: "Strawberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Sweet strawberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/strawberry.png" },
+    { name: "Vanilla Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Classic vanilla flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/vanilla.png" },
+    { name: "Blueberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Delicious blueberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/blueberry.png" },
+    { name: "Butterscotch Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Crunchy butterscotch flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/butterscotch.png" },
   ];
 
   const filteredItems = menuItems.filter((item) => {
