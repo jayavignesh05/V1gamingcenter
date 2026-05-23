@@ -94,7 +94,9 @@ export default function Reservation() {
     // slotTime is "10:00 AM – 11:00 AM" — extract start
     const startTime = slotTime.split(" – ")[0].trim();
     const [timePart, meridiem] = startTime.split(" ");
-    let [hours, minutes] = timePart.split(":").map(Number);
+    const timeParts = timePart.split(":").map(Number);
+    let hours = timeParts[0];
+    const minutes = timeParts[1];
     if (meridiem === "PM" && hours !== 12) hours += 12;
     if (meridiem === "AM" && hours === 12) hours = 0;
 
