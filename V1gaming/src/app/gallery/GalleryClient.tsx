@@ -10,26 +10,25 @@ import { easeCustom } from "@/components/home/transitions";
 interface GalleryItem {
   id: number;
   image: string;
-  className: string;
   borderGlow: string;
 }
 
 const galleryItems: GalleryItem[] = [
-  { id: 1, image: "/images/gallary/DSC03183.JPG", className: "col-span-1 md:col-span-2 md:row-span-2 min-h-[300px] md:min-h-[480px]", borderGlow: "group-hover:border-[#FF006E]/40 group-hover:shadow-[0_0_30px_rgba(255,0,110,0.3)]" },
-  { id: 2, image: "/images/gallary/DSC03187.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-[#DC2626]/40 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.3)]" },
-  { id: 3, image: "/images/gallary/DSC03194.JPG", className: "col-span-1 md:row-span-2 min-h-[300px] md:min-h-[480px]", borderGlow: "group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(37,99,235,0.3)]" },
-  { id: 4, image: "/images/gallary/DSC03199.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-emerald-500/40 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]" },
-  { id: 5, image: "/images/gallary/DSC03201.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-amber-500/40 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.3)]" },
-  { id: 6, image: "/images/gallary/DSC03205.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-purple-500/40 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.3)]" },
-  { id: 7, image: "/images/gallary/DSC03209.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-violet-500/40 group-hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]" },
-  { id: 8, image: "/images/gallary/DSC03218.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-pink-500/40 group-hover:shadow-[0_0_30px_rgba(236,72,153,0.3)]" },
-  { id: 9, image: "/images/gallary/DSC03219.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-fuchsia-500/40 group-hover:shadow-[0_0_30px_rgba(217,70,239,0.3)]" },
-  { id: 10, image: "/images/gallary/DSC03234.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-yellow-500/40 group-hover:shadow-[0_0_30px_rgba(234,179,8,0.3)]" },
-  { id: 11, image: "/images/gallary/DSC03238.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-green-500/40 group-hover:shadow-[0_0_30px_rgba(34,197,94,0.3)]" },
-  { id: 12, image: "/images/gallary/DSC03240.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-cyan-500/40 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.3)]" },
-  { id: 13, image: "/images/gallary/DSC03241.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]" },
-  { id: 14, image: "/images/gallary/DSC03261.JPG", className: "col-span-1 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-indigo-500/40 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.3)]" },
-  { id: 15, image: "/images/gallary/DSC03266.JPG", className: "col-span-1 md:col-span-2 md:row-span-1 min-h-[220px]", borderGlow: "group-hover:border-rose-500/40 group-hover:shadow-[0_0_30px_rgba(244,63,94,0.3)]" },
+  { id: 1, image: "/images/gallary_webp/DSC03183.webp", borderGlow: "group-hover:border-[#FF006E]/40 group-hover:shadow-[0_0_30px_rgba(255,0,110,0.3)]" },
+  { id: 2, image: "/images/gallary_webp/DSC03187.webp", borderGlow: "group-hover:border-[#DC2626]/40 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.3)]" },
+  { id: 3, image: "/images/gallary_webp/DSC03194.webp", borderGlow: "group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(37,99,235,0.3)]" },
+  { id: 4, image: "/images/gallary_webp/DSC03199.webp", borderGlow: "group-hover:border-emerald-500/40 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]" },
+  { id: 5, image: "/images/gallary_webp/DSC03201.webp", borderGlow: "group-hover:border-amber-500/40 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.3)]" },
+  { id: 6, image: "/images/gallary_webp/DSC03205.webp", borderGlow: "group-hover:border-purple-500/40 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.3)]" },
+  { id: 7, image: "/images/gallary_webp/DSC03209.webp", borderGlow: "group-hover:border-violet-500/40 group-hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]" },
+  { id: 8, image: "/images/gallary_webp/DSC03218.webp", borderGlow: "group-hover:border-pink-500/40 group-hover:shadow-[0_0_30px_rgba(236,72,153,0.3)]" },
+  { id: 9, image: "/images/gallary_webp/DSC03219.webp", borderGlow: "group-hover:border-fuchsia-500/40 group-hover:shadow-[0_0_30px_rgba(217,70,239,0.3)]" },
+  { id: 10, image: "/images/gallary_webp/DSC03234.webp", borderGlow: "group-hover:border-yellow-500/40 group-hover:shadow-[0_0_30px_rgba(234,179,8,0.3)]" },
+  { id: 11, image: "/images/gallary_webp/DSC03238.webp", borderGlow: "group-hover:border-green-500/40 group-hover:shadow-[0_0_30px_rgba(34,197,94,0.3)]" },
+  { id: 12, image: "/images/gallary_webp/DSC03240.webp", borderGlow: "group-hover:border-cyan-500/40 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.3)]" },
+  { id: 13, image: "/images/gallary_webp/DSC03241.webp", borderGlow: "group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]" },
+  { id: 14, image: "/images/gallary_webp/DSC03261.webp", borderGlow: "group-hover:border-indigo-500/40 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.3)]" },
+  { id: 15, image: "/images/gallary_webp/DSC03266.webp", borderGlow: "group-hover:border-rose-500/40 group-hover:shadow-[0_0_30px_rgba(244,63,94,0.3)]" },
 ];
 
 export default function GalleryClient() {
@@ -125,10 +124,10 @@ export default function GalleryClient() {
           </motion.p>
         </div>
 
-        {/* Bento Grid */}
+        {/* Masonry Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-fr"
+          className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
         >
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item, index) => {
@@ -142,12 +141,15 @@ export default function GalleryClient() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.5, ease: easeCustom }}
                   onClick={() => setLightboxIndex(index)}
-                  className={`group relative overflow-hidden rounded-3xl border border-white/5 bg-neutral-900 transition-all duration-500 cursor-pointer ${item.className} ${item.borderGlow}`}
+                  className={`group relative overflow-hidden rounded-3xl border border-white/5 bg-neutral-900 transition-all duration-500 cursor-pointer break-inside-avoid ${item.borderGlow}`}
                 >
                   {/* Card Image */}
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-105"
-                    style={{ backgroundImage: `url('${item.image}')` }}
+                  <Image
+                    src={item.image}
+                    alt={`Gallery Image ${index + 1}`}
+                    width={800}
+                    height={600}
+                    className="w-full h-auto transition-transform duration-1000 ease-out group-hover:scale-105"
                   />
 
                   {/* Hover Maximize Button */}
@@ -238,7 +240,7 @@ export default function GalleryClient() {
 
             {/* Center Content Container */}
             <div 
-              className="relative max-w-5xl max-h-[80vh] w-full flex flex-col items-center justify-center gap-4"
+              className="relative w-full h-full max-h-[85vh] flex flex-col items-center justify-center px-12 sm:px-20"
               onClick={(e) => e.stopPropagation()}
             >
               <AnimatePresence mode="wait">
@@ -248,13 +250,14 @@ export default function GalleryClient() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
-                  className="relative w-full aspect-video md:aspect-[21/9] lg:max-h-[70vh] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-950"
+                  className="relative w-full h-full flex items-center justify-center drop-shadow-2xl"
                 >
                   <Image
                     src={filteredItems[lightboxIndex].image}
                     alt={`Gallery Image ${lightboxIndex + 1}`}
                     fill
-                    className="object-cover object-center"
+                    className="object-contain"
+                    sizes="100vw"
                   />
                 </motion.div>
               </AnimatePresence>
