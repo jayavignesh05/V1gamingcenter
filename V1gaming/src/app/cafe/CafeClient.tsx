@@ -71,18 +71,18 @@ export default function CafeClient() {
     { name: "Plain Bread Omelette", category: "omelette", isVeg: false, price: 50, description: "Classic street-style bread omelette.", tags: ["Egg"], image: "/images/cafe/Omelette/Plain-Bread-Omelette.jpg" },
     { name: "Mayo Bread Omelette", category: "omelette", isVeg: false, price: 60, description: "Omelette loaded with creamy mayo.", tags: ["Egg"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.jpg" },
     { name: "Cheese Bread Omelette", category: "omelette", isVeg: false, price: 70, description: "Omelette with gooey melted cheese.", tags: ["Cheesy"], image: "/images/cafe/Omelette/Cheese-Bread-Omelette.jpg" },
-    { name: "Stuffed Chicken Omelette", category: "omelette", isVeg: false, price: 90, description: "Omelette stuffed with spicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Omelette/Stuffed-Chicken-Omelette.jpg" },
+    { name: "Chicken Bread Omelette", category: "omelette", isVeg: false, price: 90, description: "Omelette stuffed with spicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Omelette/Chicken-Bread-Omelette.webp" },
     { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/Omelette/Special-Jumbo-Combo.jpg" },
 
     // Pop Corn
-    { name: "Regular Pop Corn", category: "popcorn", isVeg: true, price: 60, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/french_fries.png" },
-    { name: "Large Pop Corn", category: "popcorn", isVeg: true, price: 90, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/french_fries.png" },
+    { name: "Regular Pop Corn", category: "popcorn", isVeg: true, price: 60, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/Popcorn/Regular-popcorn.jpg" },
+    { name: "Large Pop Corn", category: "popcorn", isVeg: true, price: 90, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/Popcorn/Large-popcorn.webp" },
 
     // Maggi
-    { name: "Plain Maggi", category: "maggi", isVeg: true, price: 50, description: "Classic hot masala noodles.", tags: ["Veg"], image: "/images/cafe/maggi.png" },
-    { name: "Veg Maggi", category: "maggi", isVeg: true, price: 60, description: "Noodles cooked with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/maggi.png" },
-    { name: "Chicken Maggi", category: "maggi", isVeg: false, price: 80, description: "Noodles with spicy chicken chunks.", tags: ["Non-Veg"], image: "/images/cafe/maggi.png" },
-    { name: "Loaded Maggi", category: "maggi", isVeg: true, price: 90, description: "Add-ons: Paneer, Corn, and Cheese.", tags: ["Veg"], image: "/images/cafe/maggi.png" },
+    { name: "Plain Maggi", category: "maggi", isVeg: true, price: 50, description: "Classic hot masala noodles.", tags: ["Veg"], image: "/images/cafe/maggi/masala.jpg" },
+    { name: "Veg Maggi", category: "maggi", isVeg: true, price: 60, description: "Noodles cooked with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/maggi/Vegmaggi.jpg" },
+    { name: "Chicken Maggi", category: "maggi", isVeg: false, price: 80, description: "Noodles with spicy chicken chunks.", tags: ["Non-Veg"], image: "/images/cafe/maggi/Chickenmaggi.webp" },
+    { name: "Loaded Maggi", category: "maggi", isVeg: true, price: 90, description: "Add-ons: Paneer, Corn, and Cheese.", tags: ["Veg"], image: "/images/cafe/maggi/maggi.png" },
 
     // Beverages
     { name: "Mojito", category: "beverages", isVeg: true, price: 90, description: "Refreshing mint and lime drink.", tags: ["Cold"], image: "/images/cafe/beverages.png" },
