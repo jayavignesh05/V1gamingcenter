@@ -96,7 +96,7 @@ export default function CafeClient() {
     { name: "Smoodh", category: "beverages", isVeg: true, price: 40, description: "Creamy flavored dairy beverage.", tags: ["Cold"], image: "/images/cafe/beverages/smoodh.jpg" },
 
     // Ice Creams
-    { name: "Chocolate Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Rich chocolate flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/chocolate.png" },
+    { name: "Chocolate Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Rich chocolate flavored ice cream.", tags: ["Dessert", "Cold"],image: "/images/cafe/icecreams/chocolate.png" },
     { name: "Strawberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Sweet strawberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/strawberry.png" },
     { name: "Vanilla Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Classic vanilla flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/vanilla.png" },
     { name: "Blueberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Delicious blueberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/blueberry.png" },
