@@ -104,9 +104,6 @@ export default function Footer() {
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-gray-500">
           <p>
             &copy; {new Date().getFullYear()} V1gaming Center. All rights reserved.{" "}
-            <Link href="/admin" className="hover:text-white/40 transition-colors ml-1" title="Admin Portal">
-              ⚙
-            </Link>
           </p>
           <p className="flex items-center gap-2">Built with passion for gamers <Gamepad2 className="w-4 h-4 text-[#FF006E]" /></p>
         </div>

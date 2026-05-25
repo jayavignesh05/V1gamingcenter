@@ -37,7 +37,7 @@ export default function Services() {
     {
       title: "VIP Lounge",
       icon: <Crown className="w-8 h-8 text-[#FF006E]" />,
-      image: "/images/viplounge.jpg",
+      image: "/images/viplounge.webp",
       href: "/lounge",
       desc: 'Elite cinematic projection',
       border:
