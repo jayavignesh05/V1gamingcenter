@@ -305,7 +305,7 @@ export default function Reservation() {
       try {
         const slotsText = selectedSlots.map(s => s.time.split(" – ")[0]).join(", ");
         const totalPrice = getPrice(activeTab, players, selectedSlots.length);
-        const message = `🎮 *V1 GAMING CENTER - NEW RESERVATION* 🎮\n\n` +
+        const message = `🎮 *V1 GAMING CAFE - NEW RESERVATION* 🎮\n\n` +
           `Hello V1 Gaming! I've just successfully booked a gaming session. Here are my details:\n\n` +
           `👤 *Gamer Name:* ${customerName}\n` +
           `📱 *Mobile Number:* ${phoneNumber}\n` +
@@ -343,7 +343,7 @@ export default function Reservation() {
     try {
       const slotsText = selectedSlots.map(s => s.time.split(" – ")[0]).join(", ");
       const totalPrice = getPrice(activeTab, players, selectedSlots.length);
-      const message = `🎮 *V1 GAMING CENTER - NEW RESERVATION* 🎮\n\n` +
+      const message = `🎮 *V1 GAMING CAFE - NEW RESERVATION* 🎮\n\n` +
         `Hello V1 Gaming! I've just successfully booked a gaming session. Here are my details:\n\n` +
         `👤 *Gamer Name:* ${customerName}\n` +
         `📱 *Mobile Number:* ${phoneNumber}\n` +
@@ -368,10 +368,10 @@ export default function Reservation() {
     if (isPastSlot(selectedDate, time)) return { time, status: "past" };
 
     let isBooked = false;
-    if (["Private Lounge", "Celebrations Lounge", "OTT Lounge"].includes(activeTab)) {
-      isBooked = (allBookings["Private Lounge"]?.["Station 1"]?.has(time) ?? false) ||
-        (allBookings["Celebrations Lounge"]?.["Station 1"]?.has(time) ?? false) ||
-        (allBookings["OTT Lounge"]?.["Station 1"]?.has(time) ?? false);
+    if (activeTab === "VIP Lounge") {
+      isBooked = (allBookings["VIP Lounge"]?.["Private Lounge"]?.has(time) ?? false) ||
+        (allBookings["VIP Lounge"]?.["Celebrations Lounge"]?.has(time) ?? false) ||
+        (allBookings["VIP Lounge"]?.["OTT Lounge"]?.has(time) ?? false);
     } else {
       isBooked = allBookings[activeTab]?.[selectedStation]?.has(time) ?? false;
     }
@@ -802,7 +802,7 @@ export default function Reservation() {
                   </div>
 
                   <p className="text-gray-500 text-[10px] text-center leading-relaxed">
-                    * Please arrive at the V1 Gaming Center at least 10 minutes before your slot begins.
+                    * Please arrive at the V1 Gaming Cafe at least 10 minutes before your slot begins.
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-3 mt-2">

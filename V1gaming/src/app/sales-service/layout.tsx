@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Console Sales & PlayStation Joystick Repair in Redhills",
   description:
-    "Buy certified PS5 & PS4 consoles, official accessories, or get ultra-fast PlayStation repair services at V1 Gaming Center, Redhills, Chennai. We fix joystick drift, clean consoles, and calibrate disc drives.",
+    "Buy certified PS5 & PS4 consoles, official accessories, or get ultra-fast PlayStation repair services at V1 Gaming Cafe, Redhills, Chennai. We fix joystick drift, clean consoles, and calibrate disc drives.",
   keywords: [
     "console sales Redhills",
     "PS5 repair Redhills",

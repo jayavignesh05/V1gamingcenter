@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import Reservation from "@/components/Reservation/Reservation";
 
 export const metadata: Metadata = {
-  title: "Book Your Gaming Station in Redhills — V1 Gaming Center",
+  title: "Book Your Gaming Station in Redhills — V1 Gaming Cafe",
   description:
-    "Reserve your premium gaming slots at V1 Gaming Center, Redhills, Chennai. Instantly book PS5 zones, virtual reality, simulation racing rigs, and VIP celebration suites.",
+    "Reserve your premium gaming slots at V1 Gaming Cafe, Redhills, Chennai. Instantly book PS5 zones, virtual reality, simulation racing rigs, and VIP celebration suites.",
   keywords: [
     "book gaming station Redhills",
     "gaming cafe Redhills booking",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/booking" },
   openGraph: {
-    title: "Book Your Gaming Station in Redhills | V1 Gaming Center",
+    title: "Book Your Gaming Station in Redhills | V1 Gaming Cafe",
     description:
-      "Online booking for PS5, VR, Simulation & VIP Lounge gaming sessions at V1 Gaming Center, Kalpalayam, Redhills, Chennai.",
+      "Online booking for PS5, VR, Simulation & VIP Lounge gaming sessions at V1 Gaming Cafe, Kalpalayam, Redhills, Chennai.",
     url: "https://www.v1gamingcafe.com/booking",
   },
 };

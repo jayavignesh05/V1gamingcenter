@@ -19,17 +19,17 @@ const inter = Inter({
 });
 
 const SITE_URL = "https://www.v1gamingcafe.com";
-const SITE_NAME = "V1 Gaming Center";
+const SITE_NAME = "V1 Gaming Cafe";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "V1 Gaming Center | #1 Gaming Cafe & Esports Lounge in Redhills Chennai",
-    template: "%s | V1 Gaming Center Chennai Redhills",
+      "V1 Gaming Cafe | #1 Gaming Cafe & Esports Lounge in Redhills Chennai",
+    template: "%s | V1 Gaming Cafe Chennai Redhills",
   },
   description:
-    "V1 Gaming Center — The ultimate premium gaming center and esports cafe in Redhills, Kalpalayam, Chennai. Experience PS5, VR, simulation racing, VIP celebrations lounge, and live sports screening. Book slots online now!",
+    "V1 Gaming Cafe — The ultimate premium gaming cafe and esports lounge in Redhills, Kalpalayam, Chennai. Experience PS5, VR, simulation racing, VIP celebrations lounge, and live sports screening. Book slots online now!",
   keywords: [
     "gaming center in Redhills",
     "gaming cafe in Redhills",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     "group celebration hall Redhills",
     "esports tournaments Redhills",
   ],
-  authors: [{ name: "V1 Gaming Center", url: SITE_URL }],
-  creator: "V1 Gaming Center",
-  publisher: "V1 Gaming Center",
+  authors: [{ name: "V1 Gaming Cafe", url: SITE_URL }],
+  creator: "V1 Gaming Cafe",
+  publisher: "V1 Gaming Cafe",
   alternates: {
     canonical: "/",
   },
@@ -77,26 +77,26 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     title:
-      "V1 Gaming Center | #1 Gaming Cafe & Esports Lounge in Redhills, Chennai",
+      "V1 Gaming Cafe | #1 Gaming Cafe & Esports Lounge in Redhills, Chennai",
     description:
-      "V1 Gaming Center — The absolute best gaming parlor & esports cafe in Redhills, Chennai. Experience PS5, VR, simulation racing, VIP lounge rooms, and celebrations spaces. Book now!",
+      "V1 Gaming Cafe — The absolute best gaming parlor & esports cafe in Redhills, Chennai. Experience PS5, VR, simulation racing, VIP lounge rooms, and celebrations spaces. Book now!",
     images: [
       {
         url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "V1 Gaming Center Chennai Redhills — Premium Esports Lounge",
+        alt: "V1 Gaming Cafe Chennai Redhills — Premium Esports Lounge",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "V1 Gaming Center | #1 Gaming Center in Redhills Chennai",
+    title: "V1 Gaming Cafe | #1 Gaming Cafe in Redhills Chennai",
     description:
-      "Top-tier PS5, VR & simulation racing gaming center at Red Hills Road, Kalpalayam, Redhills, Chennai. Book your slots today!",
+      "Top-tier PS5, VR & simulation racing gaming cafe at Red Hills Road, Kalpalayam, Redhills, Chennai. Book your slots today!",
     images: ["/images/og-image.jpg"],
-    creator: "@V1GamingCenter",
-    site: "@V1GamingCenter",
+    creator: "@V1GamingCafe",
+    site: "@V1GamingCafe",
   },
   applicationName: SITE_NAME,
   category: "Entertainment",
@@ -114,7 +114,7 @@ const localBusinessSchema = {
   logo: `${SITE_URL}/images/og-image.jpg`,
   image: `${SITE_URL}/images/og-image.jpg`,
   description:
-    "V1 Gaming Center is Chennai's #1 premium esports, gaming cafe, PC/Console repair center, and OTT private theater located at 98, Red Hills Road, Kalpalayam, Redhills, Chennai-600099. We offer PS5, PS4, VR, Simulation, VIP Celebrations Lounge, and in-house cafe experiences.",
+    "V1 Gaming Cafe is Chennai's #1 premium esports, gaming cafe, PC/Console repair center, and OTT private theater located at 98, Red Hills Road, Kalpalayam, Redhills, Chennai-600099. We offer PS5, PS4, VR, Simulation, VIP Celebrations Lounge, and in-house cafe experiences.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "98, Red Hills Road, Kalpalayam, Redhills",
@@ -217,34 +217,34 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What is the best premium gaming center and esports cafe in Redhills, Chennai?",
+      name: "What is the best premium gaming cafe and esports lounge in Redhills, Chennai?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "V1 Gaming Center is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 & PS4 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, cafe, and private VIP celebration lounges.",
+        text: "V1 Gaming Cafe is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 & PS4 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, cafe, and private VIP celebration lounges.",
       },
     },
     {
       "@type": "Question",
-      name: "How can I book a gaming slot online at V1 Gaming Center Chennai?",
+      name: "How can I book a gaming slot online at V1 Gaming Cafe Chennai?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You can instantly reserve a station at V1 Gaming Center by visiting our online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, PS4, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
+        text: "You can instantly reserve a station at V1 Gaming Cafe by visiting our online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, PS4, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
       },
     },
     {
       "@type": "Question",
-      name: "Does V1 Gaming Center offer PlayStation controller and console repair in Chennai?",
+      name: "Does V1 Gaming Cafe offer PlayStation controller and console repair in Chennai?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, V1 Gaming Center operates a professional console sales and repair shop in Chennai. We provide rapid diagnostic services, deep system cleaning, thermal paste replacements, and expert joystick analog stick drift repair for PS5 DualSense and PS4 DualShock controllers.",
+        text: "Yes, V1 Gaming Cafe operates a professional console sales and repair shop in Chennai. We provide rapid diagnostic services, deep system cleaning, thermal paste replacements, and expert joystick analog stick drift repair for PS5 DualSense and PS4 DualShock controllers.",
       },
     },
     {
       "@type": "Question",
-      name: "Can I book a private VIP lounge for parties or sports screenings at V1 Gaming Center?",
+      name: "Can I book a private VIP lounge for parties or sports screenings at V1 Gaming Cafe?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes! V1 Gaming Center offers an exclusive private VIP Lounge and Celebrations space equipped with a Majestic high-definition projection, surround sound, and luxuriously upholstered couches. It is ideal for hosting private gaming experiences, birthday, anniversary parties, get together, and live OTT, match screenings.",
+        text: "Yes! V1 Gaming Cafe offers an exclusive private VIP Lounge and Celebrations space equipped with a Majestic high-definition projection, surround sound, and luxuriously upholstered couches. It is ideal for hosting private gaming experiences, birthday, anniversary parties, get together, and live OTT, match screenings.",
       },
     },
   ],

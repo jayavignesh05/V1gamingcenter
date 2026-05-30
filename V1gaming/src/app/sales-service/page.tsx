@@ -50,7 +50,7 @@ export default function SalesService() {
     "name": "PC & Console Repair Services",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "V1 Gaming Center"
+      "name": "V1 Gaming Cafe"
     },
     "description": "Professional gaming console and PC repair services including thermal paste replacement, heatsink clearing, stick drift fix, and software repairs in Chennai.",
     "serviceType": "Electronics Repair",

@@ -103,7 +103,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-gray-500">
           <p>
-            &copy; {new Date().getFullYear()} V1gaming Center. All rights reserved.{" "}
+            &copy; {new Date().getFullYear()} V1 Gaming Cafe. All rights reserved.{" "}
           </p>
           <p className="flex items-center gap-2">Built with passion for gamers <Gamepad2 className="w-4 h-4 text-[#FF006E]" /></p>
         </div>

@@ -4,7 +4,7 @@ import GamingZonesClient from "./GamingZonesClient";
 export const metadata: Metadata = {
   title: "Gaming Zones in Redhills — PS5, VR, & Racing Simulations",
   description:
-    "Explore V1 Gaming Center's premium arenas in Redhills, Chennai: high-performance PS5 zones, VR headsets, full-motion simulation racing, celebrations suites, and live OTT lounges.",
+    "Explore V1 Gaming Cafe's premium arenas in Redhills, Chennai: high-performance PS5 zones, VR headsets, full-motion simulation racing, celebrations suites, and live OTT lounges.",
   keywords: [
     "gaming zone Redhills",
     "PS5 gaming arena Redhills",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/zones" },
   openGraph: {
-    title: "Gaming Zones in Redhills | V1 Gaming Center",
+    title: "Gaming Zones in Redhills | V1 Gaming Cafe",
     description:
       "High-end PS5, VR & Simulation racing arenas. Experience the best gaming parlor near Redhills, Chennai.",
     url: "https://www.v1gamingcafe.com/zones",

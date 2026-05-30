@@ -76,7 +76,7 @@ export default function GamingZonesClient() {
         "Fanatec Direct Drive Steering Wheels",
         "Next Level Racing Motion Simulator Seats",
         "Premium high-definition visual experience",
-        "Car simulation captions",
+        "Feel the engine roar without leaving your seat",
       ],
       icon: <Car className="w-5 h-5" />,
       color: "#FFB000",

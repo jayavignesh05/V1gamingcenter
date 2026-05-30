@@ -28,7 +28,7 @@ export default function CafePage() {
     "@context": "https://schema.org",
     "@type": "Menu",
     "name": "V1 Power Station Menu",
-    "description": "Premium gaming snacks and beverages offered at V1 Gaming Center in Chennai.",
+    "description": "Premium gaming snacks and beverages offered at V1 Gaming Cafe in Chennai.",
     "hasMenuSection": [
       {
         "@type": "MenuSection",

@@ -24,7 +24,7 @@ export default function LoungeClient() {
     {
       title: "Full Party",
       capacity: "5-8 Players",
-      desc: "Ideal for birthday celebrations and tournaments.",
+      desc: "Ideal for birthday celebrations.",
       image: "/images/full_party.png",
     },
     {

@@ -9,20 +9,20 @@ export default function Faq() {
 
   const faqs = [
     {
-      q: "What is the best premium gaming center and esports cafe in Redhills, Chennai?",
-      a: "V1 Gaming Center is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 & PS4 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, cafe, and private VIP celebration lounges.",
+      q: "What is the best premium gaming cafe and esports lounge in Redhills, Chennai?",
+      a: "V1 Gaming Cafe is the ultimate premium esports lounge and gaming cafe in Redhills, Kalpalayam, Chennai-600099. We feature state-of-the-art PS5 & PS4 zones, virtual reality (VR) arenas, high-end cockpit simulation racing rigs, cafe, and private VIP celebration lounges.",
     },
     {
-      q: "How can I book a gaming slot online at V1 Gaming Center Chennai?",
-      a: "You can instantly reserve a station at V1 Gaming Center by visiting our online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, PS4, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
+      q: "How can I book a gaming slot online at V1 Gaming Cafe Chennai?",
+      a: "You can instantly reserve a station at V1 Gaming Cafe by visiting our online booking page at v1gamingcafe.com/booking. Choose your preferred date, select the gaming zone (PS5, PS4, Simulation, VR, or Lounge), pick your hours, and confirm your slot instantly.",
     },
     {
-      q: "Does V1 Gaming Center offer PlayStation controller and console repair in Chennai?",
-      a: "Yes, V1 Gaming Center operates a professional console sales and repair shop in Chennai. We provide rapid diagnostic services, deep system cleaning, thermal paste replacements, and expert joystick analog stick drift repair for PS5 DualSense and PS4 DualShock controllers.",
+      q: "Does V1 Gaming Cafe offer PlayStation controller and console repair in Chennai?",
+      a: "Yes, V1 Gaming Cafe operates a professional console sales and repair shop in Chennai. We provide rapid diagnostic services, deep system cleaning, thermal paste replacements, and expert joystick analog stick drift repair for PS5 DualSense and PS4 DualShock controllers.",
     },
     {
-      q: "Can I book a private VIP lounge for parties or sports screenings at V1 Gaming Center?",
-      a: "Yes! V1 Gaming Center offers an exclusive private VIP Lounge and Celebrations space equipped with a Majestic high-definition projection, surround sound, and luxuriously upholstered couches. It is ideal for hosting private gaming experiences, birthday, anniversary parties, get together, and live OTT, match screenings.",
+      q: "Can I book a private VIP lounge for parties or sports screenings at V1 Gaming Cafe?",
+      a: "Yes! V1 Gaming Cafe offers an exclusive private VIP Lounge and Celebrations space equipped with a Majestic high-definition projection, surround sound, and luxuriously upholstered couches. It is ideal for hosting private gaming experiences, birthday, anniversary parties, get together, and live OTT, match screenings.",
     },
   ];
 
@@ -40,7 +40,7 @@ export default function Faq() {
             Frequently Asked <span className="text-[#DC2626]">Questions</span>
           </h2>
           <p className="text-gray-400">
-            Everything you need to know about V1 Gaming Center.
+            Everything you need to know about V1 Gaming Cafe.
           </p>
         </motion.div>
 

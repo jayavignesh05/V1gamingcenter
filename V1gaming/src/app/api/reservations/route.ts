@@ -123,8 +123,6 @@ export async function POST(request: Request) {
       [values]
     );
 
-
-
     return encryptedJson({ success: true, message: 'Reservations successful' }, 201);
   } catch (error: unknown) {
     console.error('Database insertion error:', error);
