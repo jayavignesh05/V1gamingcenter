@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "V1 Gaming Cafe | #1 Gaming Cafe & Esports Lounge in Redhills Chennai",
+      "V1 Gaming Cafe | 1 Gaming Cafe & Esports Lounge in Redhills Chennai",
     template: "%s | V1 Gaming Cafe Chennai Redhills",
   },
   description:
