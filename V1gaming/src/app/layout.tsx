@@ -288,7 +288,7 @@ export default function RootLayout({
         />
         <Script
           src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"
-          strategy="beforeInteractive"
+          strategy="lazyOnload"
         />
       </head>
       <body

@@ -5,7 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { fadeIn, fadeUp } from "./transitions";
-import GradientBlinds from "./GradientBlinds";
+import dynamic from "next/dynamic";
+
+const GradientBlinds = dynamic(() => import("./GradientBlinds"), { ssr: false });
 
 export default function Hero() {
   return (
@@ -30,7 +32,6 @@ export default function Hero() {
         </div>
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#DC2626]/10 rounded-full blur-[120px] transform-gpu will-change-transform pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#00D4FF]/10 rounded-full blur-[120px] transform-gpu will-change-transform pointer-events-none" />
-        <div className="absolute inset-0 bg-[url('/hero_bg.png')] bg-cover bg-center opacity-15 mix-blend-luminosity pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#000000]/70 to-[#000000] pointer-events-none" />
       </motion.div>
 
