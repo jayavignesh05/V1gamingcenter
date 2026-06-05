@@ -10,7 +10,7 @@ export default function Services() {
     {
       title: "Simulation Zone",
       icon: <Car className="w-8 h-8 text-[#00D4FF]" />,
-      image: "/images/simulation.jpg",
+      image: "/images/simulation.webp",
       href: "/zones?zone=Simulation",
       desc: "Full-motion racing & flight sims",
       border:
@@ -19,7 +19,7 @@ export default function Services() {
     {
       title: "PS5 Zone",
       icon: <Gamepad2 className="w-8 h-8 text-[#DC2626]" />,
-      image: "/images/ps5.jpg",
+      image: "/images/ps5.webp",
       href: "/zones?zone=PS5",
       desc: "4K OLED screens, DualSense haptics",
       border:
@@ -28,7 +28,7 @@ export default function Services() {
     {
       title: "PS4 Zone",
       icon: <Gamepad2 className="w-8 h-8 text-[#FFD700]" />,
-      image: "/images/ps4.jpg",
+      image: "/images/ps4.webp",
       href: "/zones?zone=PS4",
       desc: "Competitive PS4 Pro setups",
       border:

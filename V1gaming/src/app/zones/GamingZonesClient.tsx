@@ -19,7 +19,7 @@ export default function GamingZonesClient() {
       title: "PS5 Zone",
       price: "₹199",
       period: "hour",
-      image: "/images/ps5_new.jpg",
+      image: "/images/ps5_new.webp",
       description:
         "Next-gen immersive gameplay. Special team rate of ₹150/hr for 4+ players.",
       specs: [
@@ -44,7 +44,7 @@ export default function GamingZonesClient() {
       title: "PS4 Zone",
       price: "₹149",
       period: "hour",
-      image: "/images/ps4_new.jpg",
+      image: "/images/ps4_new.webp",
       description:
         "Budget-friendly classic multiplayer gaming. Special team rate of ₹120/hr for 4+ players.",
       specs: [
@@ -69,7 +69,7 @@ export default function GamingZonesClient() {
       title: "Simulation Zone",
       price: "₹350",
       period: "hour",
-      image: "/images/simulation_new.png",
+      image: "/images/simulation_new.webp",
       description:
         "Immersive direct-drive racing and high-fidelity flight simulation rigs.",
       specs: [
@@ -94,7 +94,7 @@ export default function GamingZonesClient() {
       title: "VR Zone",
       price: "₹200",
       period: "hour",
-      image: "/images/vr_gameplay.png",
+      image: "/images/vr_gameplay.webp",
       description:
         "Step into another dimension with full-motion 3D virtual reality setups.",
       specs: [

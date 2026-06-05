@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { encryptClient, decryptClient } from "@/lib/crypto";
 import * as XLSX from 'xlsx';
+import Script from 'next/script';
 
 export default function UserDetailPage() {
   const router = useRouter();
@@ -151,6 +152,10 @@ export default function UserDetailPage() {
   if (loading || !isAuthorized) {
     return (
       <div className="flex h-screen flex-col items-center justify-center bg-black noise-bg">
+        <Script
+          src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"
+          strategy="lazyOnload"
+        />
         <div className="flex flex-col items-center justify-center">
           <lottie-player
             src="/lottie/gaming.json"

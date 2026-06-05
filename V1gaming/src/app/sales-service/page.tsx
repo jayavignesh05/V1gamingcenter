@@ -9,13 +9,13 @@ export default function SalesService() {
   const sales = [
     {
       title: "PS5 Console & Accessories",
-      image: "/images/ps5.jpg",
+      image: "/images/ps5.webp",
       desc: "Buy brand new or certified pre-owned PS5 Consoles, DualSense Wireless Controllers, Pulse 3D Audio Headsets, and other official Sony accessories.",
       whatsappQuery: "Hi V1 Gaming Cafe, I am looking to buy a PS5 Console or related PS5 accessories. Please share availability and best prices."
     },
     {
       title: "PS4 Console & Accessories",
-      image: "/images/ps4.jpg",
+      image: "/images/ps4.webp",
       desc: "Buy certified pre-owned PS4 Slim or Pro Consoles, DualShock 4 Wireless Controllers, charging docks, and classic ecosystem accessories.",
       whatsappQuery: "Hi V1 Gaming Cafe, I am looking to buy a PS4 Console or related PS4 accessories. Please share availability and best prices."
     },

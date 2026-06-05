@@ -187,8 +187,8 @@ const localBusinessSchema = {
     },
   ],
   sameAs: [
-    "https://www.instagram.com/v1gamingcenter",
-    "https://www.facebook.com/v1gamingcenter",
+    "https://www.instagram.com/v1gamingcafe",
+    "https://www.facebook.com/v1gamingcafe",
   ],
   telephone: "+91-9092095300",
   hasMap: `https://www.google.com/maps/search/V1+Gaming+Center+Kalpalayam+Chennai`,
@@ -285,10 +285,6 @@ export default function RootLayout({
           id="faq-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-        <Script
-          src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"
-          strategy="lazyOnload"
         />
       </head>
       <body

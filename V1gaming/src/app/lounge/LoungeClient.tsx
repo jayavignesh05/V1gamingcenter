@@ -19,19 +19,19 @@ export default function LoungeClient() {
       title: "Small Squad",
       capacity: "2-4 Players",
       desc: "Perfect for intimate gaming sessions.",
-      image: "/images/small_squad.png",
+      image: "/images/small_squad.webp",
     },
     {
       title: "Full Party",
       capacity: "5-8 Players",
       desc: "Ideal for birthday celebrations.",
-      image: "/images/full_party.png",
+      image: "/images/full_party.webp",
     },
     {
       title: "Private Event",
       capacity: "Max Capacity",
       desc: "Book the entire lounge for yourself.",
-      image: "/images/private_event.png",
+      image: "/images/private_event.webp",
     },
   ];
 

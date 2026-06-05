@@ -75,10 +75,19 @@ const GradientBlinds: React.FC<GradientBlindsProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
+    // Cap DPR to 1.0 on mobile and 1.2 on desktop to save layout/rendering performance
+    const getTargetDPR = () => {
+      if (dpr !== undefined) return dpr;
+      if (typeof window === "undefined") return 1;
+      const baseDpr = window.devicePixelRatio || 1;
+      const isMobile = window.innerWidth < 768 || /Mobi|Android/i.test(navigator.userAgent);
+      return isMobile ? Math.min(1.0, baseDpr) : Math.min(1.2, baseDpr);
+    };
+
+    let isIntersecting = true;
+
     const renderer = new Renderer({
-      dpr:
-        dpr ??
-        (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1),
+      dpr: getTargetDPR(),
       alpha: true,
       antialias: true,
     });
@@ -338,6 +347,10 @@ void main() {
     window.addEventListener("touchstart", onTouchMove, { passive: true });
 
     const loop = (t: number) => {
+      if (paused || !isIntersecting) {
+        rafRef.current = null;
+        return;
+      }
       rafRef.current = requestAnimationFrame(loop);
       uniforms.iTime.value = t * 0.001;
 
@@ -379,7 +392,29 @@ void main() {
         }
       }
     };
-    rafRef.current = requestAnimationFrame(loop);
+
+    if (!paused && isIntersecting) {
+      rafRef.current = requestAnimationFrame(loop);
+    }
+
+    const ob = new IntersectionObserver(
+      ([entry]) => {
+        isIntersecting = entry.isIntersecting;
+        if (isIntersecting && !paused) {
+          if (!rafRef.current) {
+            lastTimeRef.current = performance.now();
+            rafRef.current = requestAnimationFrame(loop);
+          }
+        } else {
+          if (rafRef.current) {
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
+          }
+        }
+      },
+      { threshold: 0.01 }
+    );
+    ob.observe(container);
 
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -387,6 +422,7 @@ void main() {
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchstart", onTouchMove);
       ro.disconnect();
+      ob.disconnect();
       if (canvas.parentElement === container) {
         container.removeChild(canvas);
       }

@@ -13,9 +13,9 @@ export default function TrendingTitles() {
     { name: "GTA V", img: "/images/GTA5.webp" },
     { name: "Mortal Kombat 1", img: "/images/motralkombat.webp" },
     { name: "Call of Duty", img: "/images/callofduty.webp" },
-    { name: "Beat Saber", img: "/images/beatsaber.png" },
-    { name: "Gran Turismo", img: "/images/granturismo.jpg" },
-    { name: "Fortnite", img: "/images/Fortnite.jpg" },
+    { name: "Beat Saber", img: "/images/beatsaber.webp" },
+    { name: "Gran Turismo", img: "/images/granturismo.webp" },
+    { name: "Fortnite", img: "/images/Fortnite.webp" },
   ];
 
   return (
