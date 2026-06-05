@@ -42,65 +42,65 @@ export default function CafeClient() {
 
   const menuItems: MenuItem[] = [
     // French Fries
-    { name: "Plain Fries", category: "fries", isVeg: true, price: 80, description: "Crispy golden plain french fries.", tags: ["Classic"], image: "/images/cafe/French-Fries/FriesPlain.jpg" },
-    { name: "Masala Fries", category: "fries", isVeg: true, price: 90, description: "Fries tossed in spicy Indian masala.", tags: ["Spicy"], image: "/images/cafe/French-Fries/Masalafries.jpg" },
-    { name: "Cheese Fries", category: "fries", isVeg: true, price: 100, description: "Loaded with melted cheese.", tags: ["Cheesy"], image: "/images/cafe/French-Fries/Cheesefries.png" },
-    { name: "Special Spicy Fries", category: "fries", isVeg: true, price: 110, description: "Extra hot and spicy signature fries.", tags: ["Extra Spicy"], image: "/images/cafe/French-Fries/FriesSpicy.png" },
+    { name: "Plain Fries", category: "fries", isVeg: true, price: 80, description: "Crispy golden plain french fries.", tags: ["Classic"], image: "/images/cafe/French-Fries/FriesPlain.webp" },
+    { name: "Masala Fries", category: "fries", isVeg: true, price: 90, description: "Fries tossed in spicy Indian masala.", tags: ["Spicy"], image: "/images/cafe/French-Fries/Masalafries.webp" },
+    { name: "Cheese Fries", category: "fries", isVeg: true, price: 100, description: "Loaded with melted cheese.", tags: ["Cheesy"], image: "/images/cafe/French-Fries/Cheesefries.webp" },
+    { name: "Special Spicy Fries", category: "fries", isVeg: true, price: 110, description: "Extra hot and spicy signature fries.", tags: ["Extra Spicy"], image: "/images/cafe/French-Fries/FriesSpicy.webp" },
 
     // Nuggets
-    { name: "Chicken Nuggets", category: "nuggets", isVeg: false, price: 120, description: "Classic golden fried chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Chicken-nuggets.png" },
-    { name: "Potato Nuggets", category: "nuggets", isVeg: true, price: 100, description: "Crispy potato bites.", tags: ["Veg"], image: "/images/cafe/Nuggets/Potato-nuggets.jpg" },
-    { name: "Pop Corn Chicken", category: "nuggets", isVeg: false, price: 130, description: "Bite-sized crunchy chicken popcorn.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Pop-corn-chicken.jpg" },
+    { name: "Chicken Nuggets", category: "nuggets", isVeg: false, price: 120, description: "Classic golden fried chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Chicken-nuggets.webp" },
+    { name: "Potato Nuggets", category: "nuggets", isVeg: true, price: 100, description: "Crispy potato bites.", tags: ["Veg"], image: "/images/cafe/Nuggets/Potato-nuggets.webp" },
+    { name: "Pop Corn Chicken", category: "nuggets", isVeg: false, price: 130, description: "Bite-sized crunchy chicken popcorn.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Pop-corn-chicken.webp" },
     { name: "Mini Chicken Nuggets", category: "nuggets", isVeg: false, price: 110, description: "Small, bite-sized chicken nuggets.", tags: ["Non-Veg"], image: "/images/cafe/Nuggets/Mini-chicken-nuggets.webp" },
 
     // Momos
-    { name: "Chicken Momo", category: "momos", isVeg: false, price: 110, description: "Steamed dumplings stuffed with juicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Momos/Chicken-momo.jpg" },
-    { name: "Veg Momo", category: "momos", isVeg: true, price: 90, description: "Steamed dumplings with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/Momos/Veg-momo.jpg" },
+    { name: "Chicken Momo", category: "momos", isVeg: false, price: 110, description: "Steamed dumplings stuffed with juicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Momos/Chicken-momo.webp" },
+    { name: "Veg Momo", category: "momos", isVeg: true, price: 90, description: "Steamed dumplings with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/Momos/Veg-momo.webp" },
 
     // Seafood
-    { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/Seafood/Crab-Lollipop.jpeg" },
-    { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/Seafood/Fish-Finger.jpg" },
+    { name: "Crab Lollipop", category: "seafood", isVeg: false, price: 150, description: "Crispy fried crab lollipops.", tags: ["Seafood"], image: "/images/cafe/Seafood/Crab-Lollipop.webp" },
+    { name: "Fish Finger", category: "seafood", isVeg: false, price: 160, description: "Golden fried fish fingers with dip.", tags: ["Seafood"], image: "/images/cafe/Seafood/Fish-Finger.webp" },
 
 
-    { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/Sandwich/Veg-Sandwich.jpg" },
-    { name: "Chicken Sandwich", category: "sandwich", isVeg: false, price: 110, description: "Grilled chicken filling. With or without toast.", tags: ["Non-Veg"], image: "/images/cafe/Sandwich/Chicken-Sandwich.jpg" },
-    { name: "Chilli Cheese Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy chilli and melted cheese.", tags: ["Spicy", "Cheesy"], image: "/images/cafe/Sandwich/Chilli-Cheese-Sandwich.jpg" },
-    { name: "Paneer Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy paneer tikka filling.", tags: ["Veg"], image: "/images/cafe/Sandwich/Paneer-Sandwich.jpg" },
-    { name: "Corn Sandwich", category: "sandwich", isVeg: true, price: 90, description: "Sweet corn and cheese filling.", tags: ["Veg"], image: "/images/cafe/Sandwich/Corn-Sandwich.jpg" },
+    { name: "Veg Sandwich", category: "sandwich", isVeg: true, price: 80, description: "Fresh mixed vegetables. With or without toast.", tags: ["Veg"], image: "/images/cafe/Sandwich/Veg-Sandwich.webp" },
+    { name: "Chicken Sandwich", category: "sandwich", isVeg: false, price: 110, description: "Grilled chicken filling. With or without toast.", tags: ["Non-Veg"], image: "/images/cafe/Sandwich/Chicken-Sandwich.webp" },
+    { name: "Chilli Cheese Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy chilli and melted cheese.", tags: ["Spicy", "Cheesy"], image: "/images/cafe/Sandwich/Chilli-Cheese-Sandwich.webp" },
+    { name: "Paneer Sandwich", category: "sandwich", isVeg: true, price: 100, description: "Spicy paneer tikka filling.", tags: ["Veg"], image: "/images/cafe/Sandwich/Paneer-Sandwich.webp" },
+    { name: "Corn Sandwich", category: "sandwich", isVeg: true, price: 90, description: "Sweet corn and cheese filling.", tags: ["Veg"], image: "/images/cafe/Sandwich/Corn-Sandwich.webp" },
 
     // Bread Omelette
-    { name: "Plain Bread Omelette", category: "omelette", isVeg: false, price: 50, description: "Classic street-style bread omelette.", tags: ["Egg"], image: "/images/cafe/Omelette/Plain-Bread-Omelette.jpg" },
-    { name: "Mayo Bread Omelette", category: "omelette", isVeg: false, price: 60, description: "Omelette loaded with creamy mayo.", tags: ["Egg"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.jpg" },
-    { name: "Cheese Bread Omelette", category: "omelette", isVeg: false, price: 70, description: "Omelette with gooey melted cheese.", tags: ["Cheesy"], image: "/images/cafe/Omelette/Cheese-Bread-Omelette.jpg" },
+    { name: "Plain Bread Omelette", category: "omelette", isVeg: false, price: 50, description: "Classic street-style bread omelette.", tags: ["Egg"], image: "/images/cafe/Omelette/Plain-Bread-Omelette.webp" },
+    { name: "Mayo Bread Omelette", category: "omelette", isVeg: false, price: 60, description: "Omelette loaded with creamy mayo.", tags: ["Egg"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.webp" },
+    { name: "Cheese Bread Omelette", category: "omelette", isVeg: false, price: 70, description: "Omelette with gooey melted cheese.", tags: ["Cheesy"], image: "/images/cafe/Omelette/Cheese-Bread-Omelette.webp" },
     { name: "Chicken Bread Omelette", category: "omelette", isVeg: false, price: 90, description: "Omelette stuffed with spicy chicken.", tags: ["Non-Veg"], image: "/images/cafe/Omelette/Chicken-Bread-Omelette.webp" },
-    { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.jpg" },
+    { name: "Special Jumbo Combo", category: "omelette", isVeg: false, price: 150, description: "The ultimate hunger killer: Special Jumbo Sandwich & Omelette loaded with everything.", tags: ["Heavy Meal"], image: "/images/cafe/Omelette/Mayo-Bread-Omelette.webp" },
 
     // Pop Corn
-    { name: "Regular Pop Corn", category: "popcorn", isVeg: true, price: 60, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/Popcorn/Regular-popcorn.jpg" },
+    { name: "Regular Pop Corn", category: "popcorn", isVeg: true, price: 60, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/Popcorn/Regular-popcorn.webp" },
     { name: "Large Pop Corn", category: "popcorn", isVeg: true, price: 90, description: "Available in Plain, Butter, or Peri Peri.", tags: ["Snack"], image: "/images/cafe/Popcorn/Large-popcorn.webp" },
 
     // Maggi
-    { name: "Plain Maggi", category: "maggi", isVeg: true, price: 50, description: "Classic hot masala noodles.", tags: ["Veg"], image: "/images/cafe/maggi/masala.jpg" },
-    { name: "Veg Maggi", category: "maggi", isVeg: true, price: 60, description: "Noodles cooked with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/maggi/Vegmaggi.jpg" },
+    { name: "Plain Maggi", category: "maggi", isVeg: true, price: 50, description: "Classic hot masala noodles.", tags: ["Veg"], image: "/images/cafe/maggi/masala.webp" },
+    { name: "Veg Maggi", category: "maggi", isVeg: true, price: 60, description: "Noodles cooked with mixed vegetables.", tags: ["Veg"], image: "/images/cafe/maggi/Vegmaggi.webp" },
     { name: "Chicken Maggi", category: "maggi", isVeg: false, price: 80, description: "Noodles with spicy chicken chunks.", tags: ["Non-Veg"], image: "/images/cafe/maggi/Chickenmaggi.webp" },
-    { name: "Loaded Maggi", category: "maggi", isVeg: true, price: 90, description: "Add-ons: Paneer, Corn, and Cheese.", tags: ["Veg"], image: "/images/cafe/maggi/maggi.png" },
+    { name: "Loaded Maggi", category: "maggi", isVeg: true, price: 90, description: "Add-ons: Paneer, Corn, and Cheese.", tags: ["Veg"], image: "/images/cafe/maggi/maggi.webp" },
 
     // Beverages
-    { name: "Mojito", category: "beverages", isVeg: true, price: 90, description: "Refreshing mint and lime drink.", tags: ["Cold"], image: "/images/cafe/beverages/mojito.jpg" },
-    { name: "Milkshake", category: "beverages", isVeg: true, price: 100, description: "Thick, creamy milkshake in various flavors.", tags: ["Cold"], image: "/images/cafe/beverages/milkshake.jpg" },
-    { name: "Crushers", category: "beverages", isVeg: true, price: 100, description: "Ice-blended fruity crushers.", tags: ["Cold"], image: "/images/cafe/beverages/beverages.png" },
-    { name: "Monster Energy", category: "beverages", isVeg: true, price: 110, description: "Monster energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/monster.jpg" },
-    { name: "Redbull", category: "beverages", isVeg: true, price: 110, description: "Redbull energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/red-bull.jpg" },
-    { name: "Hell Energy", category: "beverages", isVeg: true, price: 80, description: "Hell energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/hell.jpg" },
-    { name: "Soft Drinks", category: "beverages", isVeg: true, price: 40, description: "Choice of Pepsi, Coke, Sprite, or Fanta.", tags: ["Soda"], image: "/images/cafe/beverages/soft-drinks.jpg" },
-    { name: "Smoodh", category: "beverages", isVeg: true, price: 40, description: "Creamy flavored dairy beverage.", tags: ["Cold"], image: "/images/cafe/beverages/smoodh.jpg" },
+    { name: "Mojito", category: "beverages", isVeg: true, price: 90, description: "Refreshing mint and lime drink.", tags: ["Cold"], image: "/images/cafe/beverages/mojito.webp" },
+    { name: "Milkshake", category: "beverages", isVeg: true, price: 100, description: "Thick, creamy milkshake in various flavors.", tags: ["Cold"], image: "/images/cafe/beverages/milkshake.webp" },
+    { name: "Crushers", category: "beverages", isVeg: true, price: 100, description: "Ice-blended fruity crushers.", tags: ["Cold"], image: "/images/cafe/beverages/beverages.webp" },
+    { name: "Monster Energy", category: "beverages", isVeg: true, price: 110, description: "Monster energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/monster.webp" },
+    { name: "Redbull", category: "beverages", isVeg: true, price: 110, description: "Redbull energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/red-bull.webp" },
+    { name: "Hell Energy", category: "beverages", isVeg: true, price: 80, description: "Hell energy drink can.", tags: ["Energy"], image: "/images/cafe/beverages/hell.webp" },
+    { name: "Soft Drinks", category: "beverages", isVeg: true, price: 40, description: "Choice of Pepsi, Coke, Sprite, or Fanta.", tags: ["Soda"], image: "/images/cafe/beverages/soft-drinks.webp" },
+    { name: "Smoodh", category: "beverages", isVeg: true, price: 40, description: "Creamy flavored dairy beverage.", tags: ["Cold"], image: "/images/cafe/beverages/smoodh.webp" },
 
     // Ice Creams
-    { name: "Chocolate Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Rich chocolate flavored ice cream.", tags: ["Dessert", "Cold"],image: "/images/cafe/icecreams/chocolate.png" },
-    { name: "Strawberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Sweet strawberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/strawberry.png" },
-    { name: "Vanilla Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Classic vanilla flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/vanilla.png" },
-    { name: "Blueberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Delicious blueberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/blueberry.png" },
-    { name: "Butterscotch Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Crunchy butterscotch flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/butterscotch.png" },
+    { name: "Chocolate Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Rich chocolate flavored ice cream.", tags: ["Dessert", "Cold"],image: "/images/cafe/icecreams/chocolate.webp" },
+    { name: "Strawberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Sweet strawberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/strawberry.webp" },
+    { name: "Vanilla Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Classic vanilla flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/vanilla.webp" },
+    { name: "Blueberry Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Delicious blueberry flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/blueberry.webp" },
+    { name: "Butterscotch Ice Cream", category: "icecreams", isVeg: true, price: 60, description: "Crunchy butterscotch flavored ice cream.", tags: ["Dessert", "Cold"], image: "/images/cafe/icecreams/butterscotch.webp" },
   ];
 
   const filteredItems = menuItems.filter((item) => {
